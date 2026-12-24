@@ -1,7 +1,7 @@
 # STRAT-X Production Deployment Guide
 
 > [!CAUTION]
-> **Hackathon Data Compliance Notice:** The `GRID_STL_OFFICIAL` starter dataset (`stl-hackathon-2026-grid-starter`) is proprietary and licensed strictly for local Hackathon evaluation. Do **not** upload or commit restricted datasets, Parquet files, DuckDB caches, or local `.local.json` bindings to GitHub, public object storage, or unauthorized cloud environments.
+> **Selected Production Data Policy (Option 2 — Written Authorization / Independently Licensed Data):** The `GRID_STL_OFFICIAL` starter dataset (`stl-hackathon-2026-grid-starter`) has a hackathon-period-only license prohibiting post-hackathon use, commercial use, and redistribution (including derived ML models). Deploy **application code only** to GitHub, Render, Vercel, and Aiven. Do **not** upload or enable `GRID_STL_OFFICIAL` data or derived models in production unless new written permission is obtained from Cloud9/GRID, or an independently licensed data source is connected.
 
 ## Architecture Overview
 
