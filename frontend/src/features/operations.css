@@ -1,0 +1,115 @@
+.category-label,.sample-total,.coach-id{font:600 12px/1.35 var(--mono);color:var(--cyan);text-transform:uppercase;letter-spacing:.07em}
+.shell .prediction-readout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:var(--gap);align-items:center;margin:14px 0}
+.prediction-readout>div,.prediction-readout .scores{background:var(--low);padding:16px;min-width:0}
+.model-input p svg,.workflow-input h3 svg{color:var(--cyan);margin-right:6px}
+.model-input .filters label:first-child{flex:1.5}
+.shell .estimate .impact{background:var(--low);padding:16px;border-radius:var(--edge)}
+.shell .estimate>.panel-head h2:before{background:var(--red)}
+.shell .estimate .impact .axis{height:10px}
+.shell .estimate .impact>div{border-top:1px solid var(--line);padding-block:8px}
+.shell .estimate .impact .axis i{height:100%}
+.source-search .panel{display:flex;flex-direction:column}
+.source-search .panel>.filters{align-items:flex-end;margin-top:auto;padding-bottom:0;border:0}
+.shell .source-search .filters>label:first-child{flex-basis:100%}
+.source-search .panel p{margin-top:0}
+.prompt-examples{display:flex;flex-wrap:wrap;gap:6px}
+.prompt-examples button{font-size:.82rem;color:var(--cyan);border-radius:3px;min-height:34px;padding:6px 10px;background:var(--soft)}
+.shell .sources .distribution{max-width:48rem}
+.sources label{max-width:360px;margin-bottom:14px}
+.shell .source-record{display:flex;flex-wrap:wrap;align-items:center;background:var(--low);padding:16px;border:0;border-left:2px solid var(--plot-a);gap:14px;margin:10px 0}
+.source-record>div{min-width:0;flex:1 1 200px}
+.source-record>svg{color:var(--cyan);height:32px;width:32px}
+.source-record h3,.source-record p{margin:4px 0 0}
+.source-record p{font-size:.85rem}
+.settings-nav{display:flex;flex-wrap:wrap;gap:8px}
+.settings-nav button{border-radius:3px;min-height:38px;padding:7px 14px;color:var(--muted);background:var(--panel);border:1px solid var(--line)}
+[id^=setting-]{scroll-margin-top:75px}
+.profile-line,.coach-id,.message-author,.send-line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.profile-line{background:linear-gradient(105deg,var(--soft),var(--low));padding:18px;margin-bottom:20px}
+.profile-line strong{font:700 1.32rem var(--display);overflow-wrap:anywhere}
+.profile-line>div{min-width:0;flex:1}
+.profile-line small{overflow-wrap:anywhere}
+.profile-line .crest{width:58px;height:58px}
+.profile-line>svg:last-child{margin-left:auto;color:var(--muted)}
+.shell .preference-pair .pick{width:100%;margin-bottom:15px}
+.shell .preferences label.check{display:flex;flex-direction:row-reverse;align-items:center;justify-content:space-between;color:var(--ink);min-height:50px;padding-block:8px;border-bottom:1px solid var(--line);margin:0;font-size:.91rem}
+.preferences label.check input{appearance:none;cursor:pointer;width:42px;height:24px;border:1px solid var(--field-border);border-radius:14px;background:var(--low);position:relative;flex:none}
+.preferences label.check input:before{content:'';width:16px;height:16px;position:absolute;left:3px;top:3px;background:var(--muted);border-radius:100%}
+.preferences label.check input:checked{background:var(--cyan);border-color:var(--cyan)}
+.preferences label.check input:checked:before{background:var(--ground);transform:translateX(18px)}
+.shell .capabilities{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr));gap:12px}
+.shell .capabilities>.panel-head,.shell .capabilities>.distribution{grid-column:1/-1}
+.shell .capabilities>article{background:var(--low);padding:16px;border:0;margin:0}
+.shell .capabilities article .row{justify-content:space-between}
+.shell .capabilities h3{font-size:1rem;margin:0}
+.shell .capabilities p{font-size:.875rem;margin-bottom:0}
+.shell .coach{grid-template-columns:minmax(237px,1fr) minmax(0,3fr);align-items:start}
+.shell .chat-room{padding:var(--inset);background:linear-gradient(155deg,var(--surface),var(--panel) 30%)}
+.shell .chat-room>.panel-head{margin-bottom:6px}
+.coach-id{letter-spacing:.045em;gap:8px;color:var(--ink)}
+.chat-room>details:not([open]) summary{font-size:.82rem}
+.coach-intro{text-align:center;padding:clamp(16px,2.2vw,35px) 0;margin-top:14px;background-image:var(--graph-paper);background-size:36px 36px}
+.coach-intro h3{font:italic 700 clamp(1.35rem,2.05vw,1.85rem)/1.15 var(--display);letter-spacing:-.025em}
+.coach-intro p{margin:8px auto 18px;max-width:52ch}
+.shell .chat-room .suggest{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr));gap:10px;text-align:left}
+.shell .chat-room .suggest button{display:flex;align-items:flex-start;justify-content:space-between;text-align:left;color:var(--ink);font-weight:500;border:1px solid var(--line);padding:14px;background:var(--low);line-height:1.4}
+.suggest button svg{color:var(--cyan);width:16px}
+.chat-room .message{padding:14px 18px 18px;margin:18px 0;background:var(--low);border-left:3px solid var(--cyan);border-radius:0 5px 5px 0;max-width:100%}
+.chat-room .message[data-role=user]{margin-left:clamp(0px,7vw,90px);background:var(--high);border-left:0;border-right:3px solid var(--red)}
+.message-author{min-height:38px;margin:-6px 0 4px;gap:8px}
+.message-author .icon{margin-left:auto}
+.message-author h3{margin:0;font:700 .95rem var(--display)}
+.message-author small{font-size:.76rem}
+.chat-room .message p{color:var(--ink);line-height:1.65}
+.shell .message-evidence{padding-block:4px;border-top:1px solid var(--line)}
+.shell .message-evidence summary{font-size:.87rem}
+.message-evidence summary svg{margin-inline:5px;color:var(--cyan)}
+.composer{background:var(--low);border:1px solid var(--line);margin-top:14px;padding:14px;border-radius:6px}
+.shell .composer .filters{padding:0 0 12px}
+.composer textarea{resize:vertical;min-height:86px;margin:12px 0 8px}
+.send-line{justify-content:space-between}
+.processing{padding:12px;background:var(--soft)}
+.processing>svg{color:var(--cyan)}
+.shell .workflow-input{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.shell .workflow-input>div{min-width:0}
+.shell .workflow-input h3{margin-top:0}
+.shell .workflow-input>div:first-child{grid-column:1;grid-row:1}
+.workflow-config{grid-column:1;grid-row:2}
+.shell .workflow-input>.workflow-config+.instructions{grid-column:2;grid-row:1/3;background:var(--low);padding:16px;border-radius:4px}
+.shell .workflow-input textarea{margin-bottom:12px;min-height:126px}
+.shell .workflow-input .filters{margin:0;padding-top:8px}
+.shell .workflow-input .primary{margin-top:16px}
+.shell .run-status>.row{margin:0 0 10px;font:13px/1.6 var(--mono);gap:18px}
+.run-status>.row [role=status]{color:var(--cyan);margin-left:auto}
+.run-status progress{margin-top:10px}
+.shell .run-events .timeline li{padding-block:12px;min-height:72px}
+.timeline li[data-failure]{color:#ff96a0}
+.timeline li .sequence{padding:3px 6px;background:var(--soft);color:var(--cyan)}
+.report-create .filters{margin-bottom:4px}
+.shell .export-bar{padding:12px 16px;background:var(--panel);margin-bottom:16px}
+.export-bar .status{margin-right:auto}
+.export-bar a{padding:9px}
+.report-deck{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px;margin-top:16px}
+.report-deck .report-preview{margin:0;min-height:150px;box-shadow:inset 0 2px var(--cyan);padding-block:20px}
+.shell .brief{position:relative;padding:clamp(18px,2.75vw,48px);background:linear-gradient(110deg,var(--surface),var(--panel))}
+.shell .brief h3{margin-block:22px 8px;font-size:1.2rem}
+.shell .brief p{font-size:1rem;line-height:1.7;color:var(--ink);max-width:74ch}
+.shell .brief ul{max-width:72ch}
+@media(hover:hover) and (pointer:fine){.shell .chat-room .suggest button:hover,.settings-nav button:hover,.prompt-examples button:hover{color:var(--ink);background:var(--soft);border-color:var(--cyan)}}
+@media(max-width:900px){
+ .shell .coach,.shell .workflow-input,.shell .prediction-readout{grid-template-columns:minmax(0,1fr)}
+ .shell .workflow-input>.workflow-config+.instructions{grid-column:auto;grid-row:auto}
+ .shell .workflow-input{gap:12px}
+ .chat-room .message[data-role=user]{margin-left:15px}
+}
+@media(max-width:540px){
+ .shell .chat-room .message,.composer{padding:12px}
+ .send-line small{font-size:.75rem}
+ .message-author small{flex-basis:100%;order:3}
+ .settings-nav{display:grid;grid-template-columns:1fr 1fr}
+ .shell .chat-room .suggest button{padding:11px}
+ .shell .chat-room .panel-head h2{flex:1}
+ .shell .chat-room .panel-head{align-items:flex-start}
+ .shell .workflow-input>.workflow-config+.instructions{padding:12px}
+}
+@media(forced-colors:active){.preferences label.check input{appearance:auto}.preferences label.check input:before{display:none}}

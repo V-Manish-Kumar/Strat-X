@@ -1,0 +1,43 @@
+/* Motion follows input modality. The settled state contains the exact API values. */
+@keyframes title-leave {to{opacity:0;transform:translateY(-4px)}}
+@keyframes title-arrive {from{opacity:.2;transform:translateY(6px)}}
+@keyframes sweep-dial {to{transform:rotate(1turn)}}
+:root[data-switching]{view-transition-name:none}
+:root[data-switching] .stage main>.title{view-transition-name:heading}
+:root::view-transition {pointer-events:none}
+:root::view-transition-group(heading){animation-duration:180ms;animation-timing-function:var(--ease-out)}
+:root::view-transition-old(heading){animation:100ms ease-out both title-leave}
+:root::view-transition-new(heading){animation:180ms var(--ease-out) both title-arrive}
+@media(prefers-reduced-motion:reduce){
+:root::view-transition-group(*),:root::view-transition-old(*),:root::view-transition-new(*){animation:none}
+}
+@media(prefers-reduced-motion:no-preference){
+:root:not([data-input=keyboard],[data-motion=yes]){
+
+ & .metrics strong{display:block;transition:opacity .18s,transform .25s var(--ease-out);font-variant-numeric:tabular-nums;
+ @starting-style{opacity:.1;transform:translateY(.24em)}}
+ & .metrics button:nth-child(2) strong{transition-delay:24ms}
+ & .metrics button:nth-child(3) strong{transition-delay:48ms}
+ & .metrics button:nth-child(n+4) strong{transition-delay:70ms}
+ & .metrics button:after{transition:transform 175ms var(--ease-out)}
+ & :is(.team-select,.map-option,.directory-grid tbody tr,.lineup a,.report-preview,.command-links .item,.history-list button){transition:transform 180ms var(--ease-out),border-color 140ms,background-color 140ms,opacity 160ms}
+ & :is(.team-select,.map-option,.directory-grid tbody tr,.report-preview,.message:last-child,.task-flow,.suggest button,.picker-group,.panel .notice){
+ @starting-style{opacity:.6;transform:translateY(4px)}}
+ & :is(.team-deck,.map-options,.directory-grid tbody)>:nth-child(2){transition-delay:15ms}
+ & :is(.team-deck,.map-options,.directory-grid tbody)>:nth-child(3){transition-delay:28ms}
+ & .processing[data-pending=true]>svg{animation:sweep-dial 2s linear 2}
+ & :is(.radar-shape,.class-ring,.lead-bars i,.interval i,.scatter>svg circle){transform-box:fill-box;transform-origin:center;transition:opacity 200ms,transform 260ms var(--ease-out),height 170ms,width 170ms;
+ @starting-style{transform:scale(.93);opacity:.3}}
+ & .task-flow button,& .radar-controls button,& .lead-bars button,& .tab-bar a,& .filters button{transition:color .14s,background-color .14s,border-color .14s,transform .14s var(--ease-out)}
+ & .map-view>svg g[opacity]{transition:opacity 140ms}
+ & .map-view .tools button,& .shell .icon{transition:background-color 140ms,border-color 140ms,transform 145ms var(--ease-out)}
+ & .shell button:not(:disabled):active,& .shell a.item:active{transform:scale(.977)}
+ & .shell progress::-webkit-progress-value{transition:width .25s var(--ease-out)}
+}
+}
+@media(hover:hover) and (pointer:fine){
+.shell :is(.team-select,.map-option,.lineup a,.report-preview,.directory-grid tr,.task-flow button,.radar-controls button):hover{border-color:var(--cyan)}
+@media(prefers-reduced-motion:no-preference){
+ :root[data-input=pointer]:not([data-motion=yes]) .shell :is(.team-select,.map-option,.lineup a,.report-preview,.directory-grid tbody tr):hover{transform:translateY(-2px)}
+}
+}

@@ -1,0 +1,381 @@
+.plot {
+    container-type: inline-size;
+    min-width: 0;
+    margin-bottom: 10px;
+}
+.plot-toolbar,
+.series-keys,
+.series-keys > *,
+.plot-readout,
+.read-values,
+.scrub {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.plot-toolbar,
+.plot-readout {
+    justify-content: space-between;
+}
+.plot-toolbar {
+    margin-top: -8px;
+    min-height: 38px;
+}
+.plot-toolbar .plot-zoom {
+    margin-inline-start: auto;
+}
+.plot-toolbar .plot-zoom[aria-pressed='true'] {
+    background: var(--high);
+    color: var(--cyan);
+}
+.series-keys {
+    flex-wrap: wrap;
+    gap: 4px;
+}
+.series-keys > *,
+.plot-toolbar button,
+.scrub button {
+    font-size: var(--caption);
+    color: var(--muted);
+    min-height: 36px;
+}
+.series-keys i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--plot-a);
+}
+.series-keys button:nth-child(2) i {
+    background: var(--plot-b);
+    border-radius: 0;
+    transform: rotate(45deg);
+}
+.series-keys button {
+    border-color: transparent;
+    padding: 5px 8px;
+    background: none;
+}
+.series-keys button[aria-pressed='true'] {
+    color: var(--ink);
+    background: var(--high);
+}
+.series-keys button[aria-pressed='false'] {
+    text-decoration: line-through;
+}
+.series-keys button[aria-pressed='false'] i {
+    background: none;
+    outline: 1px solid currentColor;
+}
+.plot .chart {
+    height: clamp(204px, 24vh, 325px);
+    margin-block: 8px;
+}
+.plot .chart canvas {
+    cursor: crosshair;
+    max-width: 100%;
+}
+.plot[data-single] .chart {
+    height: 122px;
+    margin-top: 4px;
+}
+.plot[data-single] .chart canvas {
+    cursor: default;
+}
+.plot .plot-readout {
+    min-height: 44px;
+}
+.read-values .series-name {
+    font:
+        400 0.8rem system-ui,
+        sans-serif;
+    color: var(--muted);
+}
+.plot input.cursor {
+    appearance: none;
+}
+.plot input.cursor::-webkit-slider-runnable-track {
+    height: 3px;
+    background: var(--plot-grid);
+}
+.plot input.cursor::-webkit-slider-thumb {
+    appearance: none;
+    width: 12px;
+    height: 12px;
+    background: var(--plot-a);
+    border-radius: 3px;
+    transform: rotate(45deg);
+    margin-top: -4.5px;
+}
+.plot input.cursor::-moz-range-track {
+    height: 3px;
+    background: var(--plot-grid);
+}
+.plot input.cursor::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+    border: none;
+    background: var(--plot-a);
+    border-radius: 3px;
+    transform: rotate(45deg);
+}
+.plot-expanded .chart {
+    height: clamp(240px, 55dvh, 700px);
+}
+dialog:has(.plot-expanded) {
+    width: min(95vw, 1400px);
+    max-width: 95vw;
+}
+.plot-readout {
+    background: var(--plot-bg);
+    border-radius: var(--edge);
+    padding: 4px 8px;
+}
+.read-values {
+    flex: 1;
+    justify-content: end;
+    gap: 14px;
+    font: 600 0.875rem var(--mono);
+    color: var(--plot-a);
+    flex-wrap: wrap;
+}
+.read-values strong {
+    margin-right: auto;
+    font:
+        600 0.875rem/1.25 system-ui,
+        sans-serif;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+}
+.alternate {
+    color: var(--plot-b);
+}
+.scrub {
+    gap: 2px;
+}
+.scrub button,
+.plot-readout > a {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    background: none;
+    border-color: transparent;
+}
+.plot input.cursor {
+    background: transparent;
+    border: 0;
+    min-height: 26px;
+    margin: 0;
+    display: block;
+    accent-color: var(--plot-a);
+}
+.plot details {
+    margin: 0;
+    padding-top: 6px;
+    border: 0;
+}
+.plot details summary {
+    font-size: var(--caption);
+    min-height: 32px;
+}
+.plot th[scope='row'] {
+    text-transform: none;
+    font-size: 0.875rem;
+}
+@container (max-width:400px) {
+    .read-values {
+        gap: 6px 10px;
+        justify-content: start;
+    }
+    .read-values strong {
+        width: 100%;
+    }
+    .plot-readout {
+        gap: 4px;
+        padding-inline: 2px;
+    }
+    .series-keys button {
+        padding: 4px;
+    }
+    .plot-toolbar {
+        align-items: flex-start;
+    }
+}
+@media (hover: hover) and (pointer: fine) {
+    .plot .scrub button:enabled:hover,
+    .plot .plot-toolbar button:hover,
+    .plot-readout > a:hover {
+        color: var(--ink);
+        background: var(--high);
+    }
+}
+@media (pointer: coarse) {
+    .plot input.cursor,
+    .plot .scrub button,
+    .plot .series-keys button,
+    .plot .plot-toolbar button,
+    .plot-readout > a {
+        min-height: 44px;
+    }
+    .scrub button {
+        width: 40px;
+    }
+}
+.plot:not(.coverage) {
+    background: #030507;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    padding: clamp(10px, 1.15vw, 20px);
+}
+.plot:not(.coverage) .plot-toolbar {
+    margin-top: 0;
+}
+.plot .plot-readout {
+    border-block: 1px solid var(--line);
+    padding-block: 10px;
+    background: transparent;
+    border-radius: 0;
+}
+.plot .read-values > span {
+    display: flex;
+    flex-direction: column;
+    font: 600 clamp(1.16rem, 4.8cqi, 1.65rem) / 1.2 var(--display);
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+    gap: 3px;
+}
+.plot .read-values .series-name {
+    letter-spacing: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.read-values .series-name::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex: none;
+    background: var(--plot-a);
+}
+.read-values .alternate .series-name::before {
+    border-radius: 1px;
+    background: var(--plot-b);
+    transform: rotate(45deg);
+}
+@container (max-width:475px) {
+    .plot .read-values strong {
+        width: 100%;
+    }
+    .plot .read-values {
+        justify-content: start;
+    }
+    .plot .plot-readout {
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: start;
+    }
+    .plot-readout .read-values {
+        flex: 1 0 100%;
+        order: -1;
+    }
+}
+.plot .chart {
+    position: relative;
+}
+.trace-tip {
+    position: absolute;
+    top: 8%;
+    pointer-events: none;
+    padding: 10px 12px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-left: 2px solid var(--plot-a);
+    box-shadow: 0 5px 22px #0007;
+    font: 500 0.8rem/1.6 var(--mono);
+    max-width: 62%;
+    overflow-wrap: anywhere;
+}
+.trace-tip span {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    color: var(--plot-a);
+}
+.trace-tip .trace-alt {
+    color: var(--plot-b);
+}
+.trace-side {
+    background: var(--low);
+    padding: 16px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    margin-bottom: 12px;
+}
+.trace-side label,
+.trace-side select {
+    display: block;
+    width: 100%;
+}
+.trace-side p {
+    margin-top: 16px;
+    font-weight: 600;
+}
+.trace-summary {
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+}
+.trace-summary b {
+    display: block;
+    font: 700 1.65rem var(--mono);
+    color: var(--plot-a);
+}
+.trace-summary:nth-of-type(2) b {
+    color: var(--plot-b);
+}
+.plot tr[data-current] {
+    background: var(--soft);
+}
+dialog:has(.plot-expanded) {
+    max-height: 96dvh;
+}
+@media (min-width: 960px) {
+    .plot-expanded {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) clamp(220px, 23%, 320px);
+        gap: 4px 16px;
+        align-items: start;
+    }
+    .plot-expanded > * {
+        grid-column: 1;
+    }
+    .plot-expanded .trace-side {
+        grid-area: 1/2/7/3;
+        align-self: stretch;
+    }
+    .plot-expanded details {
+        grid-column: 1/-1;
+    }
+    .plot-expanded .chart {
+        height: clamp(245px, 47dvh, 680px);
+    }
+}
+@media (max-width: 959px) {
+    .plot-expanded {
+        display: flex;
+        flex-direction: column;
+    }
+    .plot-expanded .chart {
+        height: clamp(190px, 34dvh, 370px);
+    }
+    .trace-side {
+        order: 1;
+    }
+    .plot-expanded details {
+        order: 2;
+    }
+}

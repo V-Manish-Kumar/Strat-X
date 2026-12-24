@@ -1,0 +1,426 @@
+.coverage-layout {
+    display: grid;
+    container: coverage / inline-size;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(14px, 1.2vw, 22px);
+    margin-block: var(--gap) 12px;
+}
+.spatial-reports {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(12px, 1.35cqi, 24px);
+}
+.spatial-card {
+    container-type: inline-size;
+    min-width: 0;
+    padding: clamp(16px, 1.85cqi, 28px) clamp(15px, 1.85cqi, 28px) 12px;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    background: #020304;
+    box-shadow: 0 10px 28px #0003;
+}
+.spatial-card header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 6px;
+}
+.spatial-card header > div {
+    min-width: 0;
+}
+.spatial-card header h2 {
+    margin: 0 0 4px;
+    font-family: inherit;
+    font-size: clamp(1.1rem, 6.65cqi, 1.7rem);
+    font-weight: 690;
+    line-height: 1.22;
+    color: white;
+    letter-spacing: -0.028em;
+    overflow-wrap: anywhere;
+}
+.spatial-card header span {
+    color: var(--muted);
+    font-size: 0.84rem;
+}
+.spatial-card header a {
+    display: grid;
+    place-items: center;
+    flex: 0 0 36px;
+    height: 36px;
+    margin: -4px -5px 0 0;
+    border: 1px solid var(--line);
+    color: var(--ink);
+    border-radius: 50%;
+}
+.spatial-card header a:hover {
+    background: var(--high);
+    color: var(--cyan);
+}
+.spatial-card .plot-loading {
+    min-height: clamp(365px, 139cqi, 578px);
+}
+.spatial-card .notice {
+    margin-block: auto;
+}
+.coverage-layout > .panel {
+    container-type: inline-size;
+    margin: 0;
+    padding: clamp(16px, 1.5vw, 24px) clamp(16px, 1.6vw, 28px) 14px;
+    display: flex;
+    flex-direction: column;
+}
+.shell .coverage-layout .panel-head {
+    margin-bottom: 3px;
+}
+.coverage-layout .panel-head a {
+    font-size: 0.84rem;
+    gap: 4px;
+}
+.coverage-layout .plot-context {
+    color: var(--muted);
+    font-size: 0.855rem;
+    margin-bottom: 4px;
+}
+.coverage-layout .coverage {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+.coverage-body {
+    display: grid;
+    flex: 1;
+    grid-template-columns: minmax(0, 46%) minmax(0, 1fr);
+    gap: clamp(12px, 4.5cqi, 30px);
+    align-items: center;
+    padding-block: 10px 14px;
+}
+.plot .chart.coverage-dial {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    max-width: 266px;
+    aspect-ratio: 1;
+    height: auto;
+    position: relative;
+    margin: auto;
+}
+.plot .coverage-dial canvas {
+    width: 100%;
+    height: auto;
+    cursor: pointer;
+}
+.dial-core {
+    position: absolute;
+    pointer-events: none;
+    text-align: center;
+    max-width: 52%;
+    line-height: 1.15;
+}
+.dial-core strong {
+    display: block;
+    font: 700 clamp(22px, 7.2cqi, 43px) / 1 var(--display);
+    letter-spacing: -0.02em;
+}
+.dial-core span {
+    display: block;
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-top: 6px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+.map-choices {
+    position: relative;
+    max-height: 260px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    padding-inline-end: 3px;
+}
+.map-choices table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+.map-choices tr {
+    position: relative;
+}
+.map-choices td,
+.map-choices th {
+    min-width: 0;
+    max-width: none;
+    padding: 0;
+    white-space: normal;
+    border: 0;
+    letter-spacing: normal;
+}
+.map-choices td {
+    font: 600 15px/1 var(--display);
+    padding-inline: 0 10px;
+    text-align: right;
+    white-space: nowrap;
+}
+.map-choices button {
+    display: grid;
+    grid-template-columns: 9px minmax(0, 1fr);
+    gap: 10px;
+    text-align: left;
+    background: none;
+    color: var(--ink);
+    padding: 8px 12px;
+    min-height: 42px;
+    font-size: 0.89rem;
+    width: 100%;
+    border-radius: 3px;
+    border: 1px solid transparent;
+    outline-offset: -2px;
+    font-weight: 550;
+}
+.map-choices button span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.map-choices button::after {
+    position: absolute;
+    content: '';
+    inset: 0;
+}
+.map-choices button i {
+    width: 8px;
+    height: 9px;
+    transform: skewX(-12deg);
+}
+.map-choices tr:has([aria-pressed='true']) {
+    color: var(--cyan);
+    background: #123039;
+    box-shadow: inset 0 0 0 1px #224751;
+}
+.map-choices button[aria-pressed='true'] {
+    color: var(--cyan);
+}
+.map-choices tr:has([aria-pressed='true']) td {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.coverage-footer {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid var(--line);
+    padding-top: 10px;
+    font-size: 0.875rem;
+    color: var(--muted);
+}
+.coverage-footer input.cursor {
+    min-width: 46px;
+    width: 32%;
+    max-width: 165px;
+    min-height: 30px;
+    margin: 0;
+    flex: 1;
+}
+.coverage-footer button {
+    color: var(--cyan);
+    min-height: 36px;
+    border: none;
+    background: none;
+    padding: 4px 0 4px 4px;
+    white-space: nowrap;
+    font-size: 0.86rem;
+}
+.coverage-footer button svg {
+    width: 15px;
+}
+:root[data-theme='contrast'] .map-choices button[aria-pressed='true'] {
+    border-color: var(--cyan);
+}
+@media (prefers-reduced-motion: no-preference) {
+    :root:not([data-motion='yes'], [data-input='keyboard']) .coverage-dial canvas {
+        animation: dial-start 0.5s var(--ease-out) both;
+    }
+    :root:not([data-motion='yes'], [data-input='keyboard']) .map-choices button {
+        transition:
+            background-color 130ms,
+            color 130ms;
+    }
+}
+@keyframes dial-start {
+    from {
+        transform: rotate(-32deg) scale(0.93);
+        opacity: 0.3;
+    }
+}
+@media (hover: hover) {
+    .map-choices tr:hover {
+        background: var(--high);
+    }
+    .coverage-footer button:hover {
+        color: var(--ink);
+    }
+}
+@container (max-width:385px) {
+    .coverage-body {
+        gap: 10px;
+    }
+    .map-choices button {
+        gap: 6px;
+        padding: 6px;
+        min-height: 40px;
+        font-size: 0.83rem;
+    }
+    .coverage-footer {
+        gap: 7px;
+    }
+    .coverage-footer span,
+    .coverage-footer button {
+        font-size: 0.8rem;
+    }
+    .dial-core span {
+        font-size: 0.78rem;
+    }
+}
+@container (max-width:300px) {
+    .coverage-body {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .plot .chart.coverage-dial {
+        max-width: 190px;
+    }
+    .coverage-footer {
+        flex-wrap: wrap;
+    }
+    .coverage-footer input.cursor {
+        order: 3;
+        flex-basis: 100%;
+        max-width: none;
+    }
+}
+@container coverage (max-width:850px) {
+    .spatial-reports {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+@container coverage (min-width:555px) and (max-width:850px) {
+    .spatial-reports .relief {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+        column-gap: 20px;
+        align-items: center;
+    }
+    .spatial-reports .relief-plane {
+        grid-area: 1/1/4/2;
+    }
+    .spatial-reports .relief-summary {
+        margin-block: 0 12px;
+    }
+    .spatial-reports .relief-summary strong {
+        font-size: 1.8rem;
+    }
+    .spatial-reports .relief-summary small {
+        font-size: 0.78rem;
+    }
+    .spatial-reports .relief-ranks {
+        margin: 0;
+    }
+    .spatial-reports .relief-ranks :is(td, th) {
+        font-size: 0.84rem;
+    }
+    .spatial-card header h2 {
+        font-size: 1.4rem;
+    }
+}
+@container coverage (min-width:670px) {
+    .coverage-layout .coverage-panel {
+        display: grid;
+        grid-template-columns: minmax(172px, 21%) minmax(0, 1fr);
+        gap: 2px 16px;
+        align-items: center;
+        padding-block: 13px;
+        border-radius: 12px;
+        background: #0a0e14;
+    }
+    .coverage-layout .coverage-panel .panel-head {
+        grid-area: 1/1/2/2;
+        display: grid;
+        align-self: end;
+        gap: 2px;
+    }
+    .coverage-panel .plot.coverage {
+        display: contents;
+        container-type: normal;
+    }
+    .coverage-layout .coverage-body {
+        grid-area: 1/2/3/3;
+        grid-template-columns: minmax(100px, 16%) minmax(0, 1fr);
+        padding: 0;
+        gap: 14px;
+    }
+    .coverage-body .dial-core strong {
+        font-size: clamp(0.875rem, 1.7cqi, 1.32rem);
+    }
+    .coverage-body .dial-core span {
+        font-size: 0.72rem;
+        margin-top: 2px;
+    }
+    .coverage-body .chart.coverage-dial {
+        max-width: 136px;
+    }
+    .coverage-body .map-choices {
+        max-height: 136px;
+    }
+    .map-choices table {
+        display: block;
+    }
+    .map-choices tbody {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+        gap: 4px 8px;
+    }
+    .map-choices tr {
+        display: flex;
+        align-items: center;
+        border-radius: 4px;
+    }
+    .map-choices th {
+        background: transparent;
+        min-width: 0;
+        flex: 1;
+    }
+    .map-choices td {
+        font-size: 0.89rem;
+    }
+    .map-choices button {
+        gap: 7px;
+        padding: 5px 8px;
+        font-size: 0.85rem;
+        min-height: 40px;
+    }
+    .coverage-panel .coverage .plot-context {
+        display: none;
+    }
+    .coverage-layout .coverage-panel .coverage-footer {
+        display: grid;
+        gap: 5px 12px;
+        grid-template-columns: 1fr auto;
+        border: 0;
+        padding: 0;
+        align-self: start;
+        grid-area: 2/1/3/2;
+    }
+    .coverage-footer span {
+        grid-column: 1/-1;
+    }
+    .coverage-panel .coverage-footer input.cursor {
+        width: 100%;
+        max-width: 100%;
+    }
+    .coverage-panel .coverage-footer button {
+        font-size: 0.78rem;
+    }
+}

@@ -1,0 +1,43 @@
+# Render Blueprint for STRAT-X Backend & Optional Worker
+# Database is hosted on Aiven PostgreSQL (pgvector enabled, sslmode=require).
+# Never commit real credentials or restricted GRID datasets.
+
+services:
+  - type: web
+    name: stratx-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    healthCheckPath: /health/ready
+    autoDeploy: false
+    envVars:
+      - key: STRATX_ENVIRONMENT
+        value: production
+      - key: STRATX_DEBUG
+        value: "false"
+      - key: STRATX_LOG_JSON
+        value: "true"
+      - key: STRATX_AUTH_DEMO_MODE
+        value: "false"
+      - key: STRATX_API_DOCS_ENABLED
+        value: "false"
+      - key: STRATX_API_ENABLE_LEGACY_LOOPBACK_ROUTES
+        value: "false"
+      - key: STRATX_AUTH_SECRET_KEY
+        generateValue: true
+      - key: STRATX_DATABASE_URL
+        sync: false
+      - key: STRATX_API_ALLOWED_ORIGINS
+        sync: false
+      - key: STRATX_AUTH_COOKIE_SECURE
+        value: "true"
+      - key: STRATX_AUTH_COOKIE_SAMESITE
+        value: "none"
+      - key: STRATX_VLR_API_ENABLED
+        value: "false"
+      - key: STRATX_VLR_ASSETS_ENABLED
+        value: "false"
+      - key: STRATX_OLLAMA_ENABLED
+        value: "false"
+      - key: STRATX_GRID_API_KEY
+        sync: false

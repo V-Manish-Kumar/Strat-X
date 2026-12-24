@@ -1,0 +1,448 @@
+/* One scale for the workspace, compact chart labels and controls. */
+:root {
+    --ground: #08090d;
+    --panel: #12151e;
+    --high: #1b202c;
+    --line: #2b3242;
+    --muted: #abb7cb;
+    --ink: #f1f5f9;
+    --cyan: #48e2f5;
+    --red: #ff506b;
+    --accent: #ff3158;
+    --plot-a: #00e5ff;
+    --plot-b: #ff697e;
+    --plot-bg: #0b0e15;
+    --plot-grid: #303849;
+    --plot-band: #9fc5fa0f;
+    --tick: 12px;
+    --caption: 0.8125rem;
+    --space: 8px;
+    --edge: 5px;
+    --feedback: 160ms var(--ease-out);
+    --reveal: 220ms var(--ease-out);
+}
+:root[data-theme='contrast'] {
+    --plot-grid: #748399;
+    --plot-bg: black;
+    --plot-a: #5cf3ff;
+    --plot-b: #ff97ac;
+    --plot-band: #ffffff1c;
+}
+.shell {
+    font-family: Inter, 'Segoe UI', system-ui, sans-serif;
+}
+.shell :is(.title h1, .panel-head h2, h3) {
+    font-family: inherit;
+    font-weight: 650;
+}
+.shell .title h1 {
+    font-size: clamp(1.65rem, 2.2vw, 2.25rem);
+    line-height: 1.18;
+}
+.shell .panel-head h2 {
+    font-size: clamp(1.05rem, 1.32vw, 1.3rem);
+    line-height: 1.3;
+}
+.title {
+    margin-block: 14px 20px;
+}
+.rail:not(.sheet) {
+    background: var(--plot-bg);
+    overscroll-behavior: contain;
+}
+.shell .top {
+    background: var(--plot-bg);
+}
+.rail a[aria-current] {
+    background: #ff315819;
+    box-shadow: inset 3px 0 var(--accent);
+}
+.rail .nav-header,
+.top {
+    min-height: 64px;
+    height: auto;
+}
+.rail .nav-header {
+    border-bottom: 1px solid var(--line);
+}
+.rail .nav-header .brand img {
+    width: 32px;
+}
+.rail section {
+    margin-top: 14px;
+}
+.rail section a,
+.fold {
+    min-height: 38px;
+}
+.rail section a svg {
+    width: 17px;
+    height: 17px;
+}
+.rail .fold {
+    flex-shrink: 0;
+}
+.mini .rail:not(.sheet) section + section {
+    border-top: 1px solid var(--line);
+    padding-top: 8px;
+    margin-top: 8px;
+}
+.shell .primary {
+    border-radius: var(--edge);
+    box-shadow: inset 0 1px #ffffff38;
+}
+.shell .top .search {
+    background: var(--panel);
+    border-color: var(--line);
+}
+.shell .crumb svg {
+    color: var(--cyan);
+}
+.crumb [aria-current] {
+    color: var(--ink);
+}
+.crumb {
+    overflow-wrap: anywhere;
+}
+.shell .panel-head {
+    margin-bottom: 16px;
+}
+.shell .metrics {
+    background: var(--line);
+}
+.metrics button {
+    box-shadow: none;
+    gap: 10px;
+    padding-block: 16px;
+}
+.metrics strong {
+    font-family: 'Space Grotesk', var(--display);
+    font-variant-numeric: tabular-nums;
+}
+.metrics span svg {
+    color: var(--muted);
+}
+[data-page='dashboard'] .metrics button:nth-child(-n + 3) strong {
+    color: var(--plot-a);
+}
+[data-page='dashboard'] .section-label {
+    font-variant-numeric: tabular-nums;
+}
+.meta svg {
+    color: var(--cyan);
+    width: 16px;
+}
+.meta {
+    overflow-wrap: anywhere;
+}
+.panel-head > *,
+.row > *,
+.title > *,
+.filters > *,
+.item > div {
+    min-width: 0;
+}
+.panel > .filters:first-of-type {
+    padding-top: 0;
+    border-top: 0;
+}
+.filters {
+    gap: 16px;
+}
+.filters + .filters {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+}
+.filters input,
+.filters select,
+.filters button.pick,
+.commands input,
+.auth-form input {
+    background: var(--plot-bg);
+}
+.shell .tabs {
+    gap: 4px;
+    margin-bottom: 16px;
+}
+.shell .tabs > * {
+    position: relative;
+    min-height: 42px;
+    font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    border-color: transparent;
+}
+.shell .tabs > *::after {
+    position: absolute;
+    content: '';
+    inset: auto 12px -1px;
+    height: 2px;
+    background: var(--red);
+    transform: scaleX(0);
+}
+.shell .tabs :is([aria-current], [aria-pressed='true']) {
+    color: var(--ink);
+    background: var(--high);
+}
+.shell .tabs :is([aria-current], [aria-pressed='true'])::after {
+    transform: scaleX(1);
+}
+.notice {
+    background: var(--plot-bg);
+    color: var(--muted);
+    border: 1px solid var(--line);
+    border-inline-start: 3px solid var(--cyan);
+    padding: 14px 16px;
+}
+.notice.warn {
+    border-inline-start: 3px solid var(--red);
+}
+.notice svg {
+    flex-shrink: 0;
+}
+.notice > div {
+    min-width: 0;
+}
+.shell .loading {
+    border: 0;
+    background: var(--panel);
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    min-height: 164px;
+}
+.loading i {
+    border-radius: 3px;
+    background: var(--high);
+    animation: none;
+}
+.loading i:nth-child(2) {
+    width: 36%;
+    height: 16px;
+}
+.shell .plot-loading {
+    min-height: 320px;
+    align-content: center;
+    margin: 0;
+}
+.commands input {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    margin-bottom: 10px;
+}
+.password-field > div {
+    display: flex;
+    position: relative;
+    margin-top: 6px;
+}
+.password-field input {
+    padding-right: 54px;
+}
+.password-field button {
+    position: absolute;
+    right: 2px;
+    align-self: center;
+}
+.missing {
+    margin: 10vh auto;
+    max-width: 38rem;
+    padding: 32px;
+    background: var(--panel);
+    border-top: 2px solid var(--red);
+}
+.missing a {
+    margin-top: 16px;
+}
+.scroll {
+    scroll-padding: 4px;
+    scrollbar-width: thin;
+}
+.scroll :is(button, a):focus-visible {
+    outline-offset: -1px;
+}
+tr:focus-within {
+    background: var(--plot-band);
+}
+.sort-key {
+    color: inherit;
+    text-transform: inherit;
+    letter-spacing: inherit;
+    font: inherit;
+    min-height: 32px;
+    padding: 0 3px;
+    background: none;
+    border: 0;
+}
+.sort-key svg {
+    width: 14px;
+}
+th[aria-sort] {
+    color: var(--cyan);
+}
+.scroll th {
+    padding-block: 8px;
+}
+.scroll td {
+    padding-block: 11px;
+}
+.scroll td:first-child {
+    padding-inline-start: 6px;
+}
+.scroll td:has(.measure) {
+    min-width: 102px;
+}
+.commands .item:focus-visible {
+    background: var(--high);
+}
+dialog {
+    overscroll-behavior: contain;
+}
+.shell [aria-current='page'].item {
+    color: var(--cyan);
+    box-shadow: inset 0 -2px var(--cyan);
+}
+@media (hover: hover) and (pointer: fine) {
+    .scroll tbody tr:hover {
+        background: var(--plot-band);
+    }
+    .commands .item:hover,
+    .rail section a:not([aria-current]):hover {
+        background: var(--high);
+    }
+    .shell .sort-key:hover {
+        color: var(--ink);
+        background: transparent;
+    }
+    .shell .primary:hover {
+        background: #ff7484;
+    }
+    .shell :is(select, input:not([type='checkbox']), textarea):hover {
+        border-color: var(--muted);
+    }
+    .tabs > *:hover {
+        background: var(--high);
+    }
+}
+@keyframes scan-load {
+    from {
+        transform: translateX(-100%);
+    }
+    to {
+        transform: translateX(350%);
+    }
+}
+@media (prefers-reduced-motion: no-preference) {
+    :root:not([data-input='keyboard']) .loading::after {
+        content: '';
+        position: absolute;
+        inset: 0 auto auto 0;
+        width: 30%;
+        height: 2px;
+        background: var(--cyan);
+        animation: scan-load 1.2s var(--ease-out) 3;
+    }
+    /* Only newly rendered elements enter. Switching input modes must never move a hit target. */
+    :root[data-input='pointer']
+        :is(
+            .title,
+            .notice,
+            .timeline li:last-child,
+            .message:last-child,
+            .missing,
+            details[open] > :not(summary),
+            .impact,
+            .event-strip,
+            .outcomes,
+            .distribution,
+            .map-view > svg
+        ) {
+        transition:
+            opacity var(--feedback),
+            transform var(--reveal);
+        @starting-style {
+            opacity: 0.55;
+            transform: translateY(4px);
+        }
+    }
+    :root[data-input='pointer'] .rail:not(.sheet) :is(section a span, h2, .fold svg) {
+        transition:
+            opacity var(--feedback),
+            transform var(--reveal);
+        @starting-style {
+            opacity: 0.25;
+            transform: translateX(-6px);
+        }
+    }
+    :root[data-input='pointer'] .rail a[aria-current] {
+        transition:
+            box-shadow var(--feedback),
+            background-color var(--feedback),
+            color var(--feedback);
+    }
+    :root[data-input='pointer'] :is(.shell input, .shell select, .shell textarea) {
+        transition: border-color var(--feedback);
+    }
+    :root[data-input='pointer'] .tabs > *::after {
+        transition: transform var(--feedback);
+    }
+    :root[data-input='pointer'] :is(.scroll tbody tr, .commands .item) {
+        transition: background-color var(--feedback);
+    }
+}
+@media (max-width: 700px) {
+    .filters {
+        gap: 10px;
+    }
+    .shell .tabs {
+        gap: 2px;
+    }
+    .shell .tabs > * {
+        padding-inline: 10px;
+    }
+    .shell .title .row:empty {
+        display: none;
+    }
+    .shell .notice {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    .shell .notice > div {
+        flex: 1 0 75%;
+    }
+    .top .avatar,
+    .top .icon,
+    .tools button {
+        min-width: 40px;
+        min-height: 42px;
+    }
+    .shell .title h1 {
+        font-size: 1.6rem;
+    }
+    .shell .section-label {
+        gap: 4px;
+    }
+    .shell .panel-head {
+        margin-bottom: 14px;
+    }
+    .shell .metrics button {
+        min-height: 86px;
+        padding: 12px;
+    }
+}
+@media (max-width: 420px) {
+    .top .search span {
+        display: none;
+    }
+    .top .search {
+        width: 44px;
+        justify-content: center;
+    }
+}
+@media (forced-colors: active) {
+    .shell :is([aria-current], [aria-pressed='true']) {
+        outline: 2px solid Highlight;
+        outline-offset: -2px;
+    }
+}

@@ -1,0 +1,577 @@
+/* Exact values are the primary encoding. Every track shares a zero baseline. */
+.measure {
+    display: inline-grid;
+    min-width: 54px;
+    width: 100%;
+    gap: 5px;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+    font-weight: 550;
+}
+.measure > span,
+.axis {
+    position: relative;
+    background: var(--plot-grid);
+    height: 5px;
+    border-radius: 1px;
+    display: block;
+}
+.measure i,
+.axis i {
+    display: block;
+    height: 100%;
+    background: var(--plot-a);
+    transform-origin: left;
+}
+.measure.alternate i {
+    background: var(--plot-b);
+}
+.unknown {
+    color: var(--muted);
+}
+.panel figure {
+    margin: 16px 0 24px;
+}
+.panel figure:last-child {
+    margin-bottom: 0;
+}
+.panel figcaption {
+    font-weight: 600;
+    line-height: 1.35;
+    font-size: 0.92rem;
+    margin-bottom: 14px;
+}
+.panel .distribution dl > div,
+.panel .rates > div {
+    align-items: center;
+    display: grid;
+    grid-template-columns: minmax(110px, 1fr) minmax(0, 1.25fr);
+    padding-block: 8px;
+    border: 0;
+}
+.distribution dd,
+.rates dd {
+    max-width: none;
+}
+.rates:not(:empty) {
+    padding-bottom: 14px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+}
+.panel .distribution dl > div,
+.panel .rates > div {
+    gap: 12px;
+}
+.rates .measure,
+.distribution .measure,
+.scores .measure {
+    display: flex;
+    align-items: center;
+    flex-direction: row-reverse;
+    gap: 12px;
+}
+.rates .measure > span,
+.distribution .measure > span,
+.scores .measure > span {
+    flex: 1;
+    height: 7px;
+}
+.duel {
+    background: var(--plot-bg);
+    padding: clamp(10px, 1.4vw, 20px);
+}
+.duel figcaption {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    color: var(--plot-a);
+    overflow-wrap: anywhere;
+}
+.duel figcaption strong:last-child {
+    color: var(--plot-b);
+    text-align: end;
+}
+.pair {
+    display: grid;
+    grid-template-columns: 1fr minmax(84px, 25%) 1fr;
+    align-items: center;
+    gap: 12px;
+    text-align: center;
+    margin-bottom: 18px;
+}
+.pair > span:nth-child(2) {
+    font-size: var(--caption);
+    color: var(--muted);
+    overflow-wrap: anywhere;
+}
+.pair .measure {
+    text-align: end;
+}
+.pair .measure i {
+    transform-origin: right;
+}
+.pair .measure.alternate {
+    text-align: start;
+}
+.pair .measure.alternate i {
+    transform-origin: left;
+}
+.matchup,
+.impact > div,
+.scores > div {
+    display: grid;
+    grid-template-columns: minmax(100px, 2fr) minmax(60px, 1fr) minmax(50px, 1fr) auto;
+    align-items: center;
+    gap: 14px;
+    padding-block: 10px;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.9rem;
+    overflow-wrap: anywhere;
+}
+.matchup:last-child {
+    border: 0;
+}
+.estimate figure {
+    background: var(--plot-bg);
+    padding: 16px;
+    border-radius: var(--edge);
+}
+.impact > div,
+.scores > div {
+    grid-template-columns: minmax(0, 1fr) minmax(100px, 2fr) minmax(0, 1fr);
+    border: none;
+}
+.impact code,
+.scores code {
+    text-align: end;
+    color: var(--ink);
+}
+.axis {
+    height: 8px;
+}
+.axis i {
+    margin-left: 50%;
+    width: 50%;
+}
+.axis::before {
+    content: '';
+    position: absolute;
+    inset: -6px auto -6px 50%;
+    width: 1px;
+    background: var(--ink);
+    z-index: 1;
+}
+.impact small {
+    margin-top: 14px;
+}
+.round-track {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    margin: 12px 0;
+}
+.round-track i {
+    display: grid;
+    place-items: center;
+    background: var(--high);
+    flex: 1;
+    min-width: 22px;
+    max-width: 50px;
+    height: 30px;
+    font: 600 var(--caption) var(--mono);
+}
+.round-track i[data-team='1'] {
+    color: var(--plot-a);
+    border-top: 3px solid;
+}
+.round-track i[data-team='2'] {
+    color: var(--plot-b);
+    border-bottom: 3px solid;
+}
+.outcomes .row {
+    font-size: 0.875rem;
+    gap: 20px;
+}
+.outcomes .distribution {
+    max-width: 740px;
+}
+.event-strip svg {
+    width: 100%;
+    height: 78px;
+    background: var(--plot-bg);
+    padding-block: 6px;
+    fill: var(--muted);
+}
+.event-strip .row {
+    margin-top: 6px;
+    gap: 12px;
+}
+.event-0 {
+    fill: var(--plot-a);
+}
+.event-1 {
+    fill: var(--plot-b);
+}
+.event-2 {
+    fill: #ffd085;
+}
+[data-page='replay'] tr:has([aria-current='step']) {
+    box-shadow: inset 2px 0 var(--cyan);
+    background: var(--plot-band);
+}
+[data-page='replay'] .event-strip {
+    margin-bottom: 0;
+}
+[data-page='replay'] input[type='range'] {
+    margin-inline: 0;
+}
+.page-distribution {
+    margin: 0 0 12px;
+    border: 0;
+}
+.page-distribution .distribution {
+    max-width: 650px;
+}
+.find-record {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin-bottom: 14px;
+}
+.find-record input {
+    padding-inline-start: 42px;
+}
+.find-record svg {
+    position: absolute;
+    inset-inline-start: 14px;
+    color: var(--muted);
+}
+.tournaments {
+    padding: 0;
+    list-style: none;
+    display: flex;
+    gap: 10px 24px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+.tournaments li {
+    position: relative;
+    padding-left: 14px;
+    overflow-wrap: anywhere;
+}
+.tournaments li::before {
+    content: '';
+    position: absolute;
+    left: 1px;
+    top: 9px;
+    width: 6px;
+    height: 6px;
+    background: var(--plot-a);
+    transform: rotate(45deg);
+}
+[data-page='maps'] .item .measure {
+    max-width: 30%;
+    margin-inline-start: auto;
+}
+[data-page='maps'] .item svg:last-child {
+    margin-inline-start: 4px;
+}
+.map-view {
+    container-type: inline-size;
+}
+.timing-detail {
+    border-top: 1px solid var(--line);
+    padding-top: 18px;
+}
+.quartiles {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.quartiles div {
+    flex: 1 1 66px;
+    display: grid;
+    gap: 6px;
+    border: 0;
+    min-width: 0;
+}
+.quartiles dd {
+    max-width: none;
+    text-align: start;
+    font: 600 1rem var(--mono);
+}
+.quartiles div:nth-child(2) dd {
+    color: var(--plot-a);
+}
+.spread {
+    width: 100%;
+    height: 28px;
+    display: block;
+    margin-bottom: 12px;
+}
+.spread rect {
+    fill: var(--plot-a);
+    opacity: 0.28;
+}
+.spread path {
+    stroke: var(--plot-a);
+    stroke-width: 2;
+    vector-effect: non-scaling-stroke;
+}
+.spread line {
+    stroke: var(--muted);
+}
+.shell .flow-pair {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    min-width: 165px;
+}
+.flow-pair svg {
+    color: var(--cyan);
+}
+.shell main > .meta {
+    margin-block: 16px 10px;
+}
+.shell main > .meta + h2 {
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 1.15rem;
+}
+@media (max-width: 1199px) and (min-width: 561px) {
+    .metrics:has(> button:nth-child(5):last-child) button:last-child {
+        grid-column: span 2;
+    }
+    .metrics:has(> button:nth-child(4):last-child) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+@media (max-width: 560px) {
+    .metrics > button:last-child:nth-child(odd) {
+        grid-column: 1/-1;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        min-height: 58px;
+    }
+    .metrics > button:last-child:nth-child(odd) span {
+        flex-shrink: 0;
+    }
+    [data-page='predictions'] .filters label:first-child {
+        flex-basis: 100%;
+    }
+    .plot .read-values .series-name {
+        font-size: 0.75rem;
+    }
+}
+.map-view .tools {
+    gap: 6px;
+}
+.map-view .tools button:last-child {
+    margin-inline-start: auto;
+}
+.map-view > svg {
+    background: var(--plot-bg);
+    border: 1px solid var(--line);
+    margin-bottom: 2px;
+}
+.map-view > svg:active {
+    cursor: grabbing;
+}
+.map-view .legend label {
+    margin: 4px 0;
+}
+.map-view .legend {
+    padding-block: 6px;
+}
+.map-view .legend i {
+    height: 9px;
+    width: 18px;
+}
+.map-view .coordinate {
+    font-family: var(--mono);
+    font-size: var(--caption);
+    min-height: 3.25em;
+    margin-bottom: 0;
+}
+.map-view details {
+    margin-top: 0;
+    margin-bottom: 14px;
+}
+.shortcuts .item.compact {
+    min-height: 46px;
+    gap: 12px;
+}
+.shortcuts .item.compact svg:first-child {
+    width: 18px;
+}
+.shortcuts .item.compact svg:last-child {
+    opacity: 0.7;
+}
+.capabilities .distribution {
+    max-width: 540px;
+}
+.capabilities article {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: 18px;
+    align-items: center;
+}
+.capabilities article .row {
+    justify-content: space-between;
+}
+.capabilities article h3 {
+    margin: 0;
+    font:
+        600 0.95rem system-ui,
+        sans-serif;
+}
+[data-page='settings'] label.check {
+    min-height: 44px;
+    gap: 12px;
+    color: var(--ink);
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+[data-page='settings'] .check input {
+    margin: 0;
+    flex-shrink: 0;
+}
+[data-page='knowledge'] article {
+    padding-inline-start: 14px;
+    border-left: 2px solid var(--line);
+}
+[data-page='knowledge'] .ask,
+.workflow-builder,
+.report-create {
+    border-top: 2px solid var(--cyan);
+}
+.timeline .sequence {
+    float: right;
+    color: var(--muted);
+}
+.timeline li {
+    padding-bottom: 24px;
+}
+[data-page='workflows'] progress {
+    accent-color: var(--cyan);
+    height: 10px;
+}
+.coach .message {
+    padding: 16px;
+    background: var(--plot-bg);
+    border-bottom: 0;
+    border-left: 2px solid var(--cyan);
+    margin-block: 16px;
+    border-radius: 0 var(--edge) var(--edge) 0;
+}
+.coach .message[data-role='user'] {
+    margin-inline-start: 10%;
+    background: var(--high);
+    border-left-color: var(--red);
+}
+.coach .message h3 {
+    font:
+        600 0.875rem system-ui,
+        sans-serif;
+    color: var(--cyan);
+    margin-top: 0;
+}
+.coach .message[data-role='user'] h3 {
+    color: var(--ink);
+}
+.coach .message p {
+    color: var(--ink);
+    line-height: 1.65;
+}
+.coach .suggest {
+    align-items: start;
+}
+.coach .suggest button {
+    background: none;
+    color: var(--cyan);
+}
+.brief {
+    border-left: 3px solid var(--red);
+}
+.brief p {
+    line-height: 1.75;
+    max-width: 76ch;
+    color: var(--ink);
+}
+.brief h3 {
+    margin-top: 24px;
+}
+@container (max-width:560px) {
+    .map-view .tools button:last-child {
+        margin-inline-start: 0;
+    }
+    .map-view .legend label {
+        margin: 0;
+        justify-content: space-between;
+        min-height: 40px;
+    }
+    .map-view .legend label:has(input[type='range']) {
+        width: 100%;
+    }
+    .map-view .legend input[type='range'] {
+        width: 48%;
+    }
+}
+@media (max-width: 700px) {
+    .impact > div,
+    .scores > div {
+        grid-template-columns: minmax(90px, 1fr) minmax(65px, 1fr);
+        gap: 10px;
+    }
+    .impact .axis,
+    .scores .measure {
+        grid-area: 2/1/3/-1;
+    }
+    .matchup {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 4px 12px;
+    }
+    .matchup b {
+        font-weight: 550;
+    }
+    .pair {
+        gap: 8px;
+    }
+    .capabilities article {
+        display: block;
+    }
+    .coach .message[data-role='user'] {
+        margin-inline-start: 4%;
+    }
+}
+@media (prefers-reduced-motion: no-preference) {
+    :root[data-input='pointer'] .measure i {
+        transition: transform var(--reveal);
+    }
+    :root[data-input='pointer'] .measure > span {
+        transition:
+            transform var(--reveal),
+            opacity var(--feedback);
+        transform-origin: left;
+        @starting-style {
+            opacity: 0.3;
+            transform: scaleX(0.05);
+        }
+    }
+    :root[data-input='pointer'] .pair .measure:first-child > span {
+        transform-origin: right;
+    }
+}
+@media (forced-colors: active) {
+    .measure i,
+    .axis i {
+        background: Highlight;
+    }
+    .event-strip rect {
+        fill: CanvasText;
+    }
+}

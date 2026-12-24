@@ -1,0 +1,302 @@
+/* Explicit zero baselines, common scales and textual observations alongside each mark. */
+.radar-figure,
+.task-flow,
+.interval,
+.lead-chart,
+.scatter {
+    margin: 0;
+    min-width: 0;
+}
+.radar-figure {
+    text-align: center;
+}
+.radar-figure > svg,
+.scatter > svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 350px;
+    margin: auto;
+}
+dialog .radar-figure > svg {
+    max-width: 530px;
+}
+.radar-figure figcaption,
+.scatter small,
+.lead-chart small {
+    color: var(--muted);
+}
+.radar-controls {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    margin: 14px auto;
+}
+.radar-controls button,
+.task-flow button {
+    background: var(--low);
+    font-size: var(--caption);
+    padding: 10px 4px;
+    border: 1px solid var(--line);
+    border-radius: var(--edge);
+    overflow-wrap: anywhere;
+    min-width: 0;
+}
+.radar-controls strong {
+    font: 700 18px var(--mono);
+    display: block;
+    margin-top: 6px;
+}
+.radar-controls button[aria-pressed='true'],
+.task-flow button[aria-pressed='true'] {
+    color: var(--cyan);
+    border-color: var(--cyan);
+    background: var(--soft);
+}
+.rate-profile small {
+    display: block;
+    margin-top: 10px;
+}
+.lead-chart,
+.task-flow,
+.scatter,
+.interval {
+    padding: var(--inset);
+    background: var(--low);
+    border-block: 1px solid var(--line);
+}
+.lead-chart figcaption,
+.lead-caption,
+.task-flow figcaption,
+.interval small {
+    display: flex;
+    gap: 8px;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+.lead-chart figcaption span {
+    color: var(--cyan);
+    font-family: var(--mono);
+}
+.lead-caption {
+    margin-block: 10px;
+    font-variant-numeric: tabular-nums;
+}
+.lead-caption a {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+.lead-bars {
+    height: 128px;
+    display: flex;
+    overflow: auto;
+    background:
+        linear-gradient(transparent calc(50% - 1px), var(--muted) 50%, transparent calc(50% + 1px)),
+        var(--graph-paper);
+    background-size:
+        100% 100%,
+        32px 32px,
+        32px 32px;
+}
+.lead-bars button {
+    position: relative;
+    flex: 1 0 24px;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    height: 100%;
+    background: transparent;
+    outline-offset: -2px;
+}
+.lead-bars i {
+    position: absolute;
+    left: 10%;
+    right: 10%;
+    max-width: 68px;
+    margin: auto;
+    opacity: 0.77;
+}
+.lead-bars button[aria-pressed='true'] {
+    background: var(--plot-band);
+}
+.lead-bars button[aria-pressed='true'] i {
+    opacity: 1;
+    outline: 1px solid var(--ink);
+}
+.scatter > svg {
+    max-width: 550px;
+    fill: var(--muted);
+    font: 14px var(--mono);
+}
+.scatter {
+    background: #020406;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+}
+.scatter figcaption {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: space-between;
+    margin-block-end: 8px;
+}
+.scatter figcaption button {
+    font-size: 0.82rem;
+    color: var(--cyan);
+    min-height: 36px;
+}
+.scatter .relief .relief-plane canvas {
+    max-width: 470px;
+}
+.scatter .lead-caption {
+    border-top: 1px solid var(--line);
+    padding-top: 10px;
+    flex-wrap: wrap;
+    font-variant-numeric: tabular-nums;
+}
+.scatter circle {
+    cursor: crosshair;
+}
+.scatter input {
+    width: 100%;
+    margin: 5px 0;
+}
+.interval > div {
+    height: 9px;
+    background: var(--plot-grid);
+    margin: 20px 4px;
+    position: relative;
+}
+.interval i,
+.interval b {
+    position: absolute;
+    background: var(--cyan);
+    inset-block: 0;
+}
+.interval i {
+    border-inline: 2px solid var(--ink);
+}
+.interval b {
+    background: var(--ink);
+    inset-block: -8px;
+    width: 3px;
+    transform: translateX(-50%);
+}
+.task-scroll {
+    overflow: auto;
+    overscroll-behavior-inline: contain;
+}
+.task-scroll > div {
+    display: flex;
+    flex-wrap: wrap;
+    padding-block: 6px;
+}
+.task-scroll svg {
+    width: 100%;
+    height: 46px;
+}
+.task-flow button {
+    flex: 0 0 160px;
+    margin-inline: 4px;
+    text-align: left;
+    padding: 12px;
+    font-size: 1rem;
+}
+.task-flow button small {
+    display: block;
+    margin-bottom: 6px;
+    font: 500 12px var(--mono);
+}
+.task-flow button[data-failed] {
+    border-color: var(--plot-b);
+    color: var(--plot-b);
+}
+.panel .duel figcaption {
+    align-items: center;
+    margin-bottom: 26px;
+    gap: 8px;
+}
+.duel figcaption strong {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    flex: 1;
+}
+.duel figcaption small {
+    display: block;
+}
+.duel figcaption strong:last-child {
+    flex-direction: row-reverse;
+}
+.duel figcaption em {
+    color: var(--muted);
+    font: italic 700 17px var(--mono);
+}
+.duel figcaption .crest {
+    width: 50px;
+    height: 50px;
+    flex: none;
+    color: inherit;
+}
+.duel .pair .measure > span,
+.distribution .measure > span {
+    height: 9px;
+}
+.duel .measure i,
+.distribution .measure i,
+.impact .axis i {
+    mask: repeating-linear-gradient(90deg, #000 0 12px, rgba(0, 0, 0, 0.4) 12px 13px);
+}
+.scores .class-mark {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.class-ring {
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    width: 64px;
+    aspect-ratio: 1;
+}
+.class-ring b {
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    width: 82%;
+    aspect-ratio: 1;
+    background: var(--plot-bg);
+    font: 600 12px var(--mono);
+}
+@media (max-width: 650px) {
+    .duel figcaption strong,
+    .duel figcaption strong:last-child {
+        flex-direction: column;
+        text-align: center;
+        gap: 5px;
+    }
+    .panel .duel .pair {
+        gap: 5px;
+        grid-template-columns: minmax(50px, 1fr) minmax(74px, 32%) minmax(50px, 1fr);
+    }
+    .panel .scores > div {
+        grid-template-columns: 68px 1fr auto;
+        gap: 8px;
+    }
+    .panel .scores .measure > span {
+        display: none;
+    }
+    .panel .scores .measure {
+        justify-content: center;
+    }
+    .lead-chart,
+    .scatter,
+    .task-flow {
+        padding: 10px;
+    }
+}

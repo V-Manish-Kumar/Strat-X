@@ -1,0 +1,340 @@
+/* STRAT-X / pilot edition */
+:root {
+    --cyan: #52e5fa;
+    --red: #ff495a;
+}
+.landing,
+.auth {
+    background: radial-gradient(ellipse at 78% 28%, #121e2b 0, transparent 43%), #080b12;
+}
+.landing header {
+    border-color: #354151;
+}
+.brand img {
+    width: 34px;
+}
+.game-label {
+    font: 600 clamp(11px, 1vw, 15px) var(--mono);
+    letter-spacing: 0.11em;
+    color: var(--cyan);
+    text-transform: uppercase;
+    margin-bottom: clamp(17px, 2vw, 32px);
+}
+.game-label span {
+    margin-inline: 6px;
+    color: var(--red);
+}
+.hero p {
+    text-transform: none;
+    font:
+        450 clamp(17px, 1.42vw, 25px) / 1.48 'Segoe UI',
+        system-ui,
+        sans-serif;
+    max-width: 43ch;
+    text-wrap: pretty;
+    margin: 1.5vw 0 2.4vw;
+}
+.hero {
+    padding-block: 2.6vw 3.6vw;
+}
+.hero .primary {
+    font-size: clamp(18px, 1.45vw, 26px);
+}
+.landing header .primary {
+    font-size: clamp(15px, 1.15vw, 20px);
+}
+.plates {
+    margin-left: 0;
+}
+.plates .emblem {
+    position: absolute;
+    inset: 0 0 auto;
+    pointer-events: none;
+}
+.emblem,
+.layers {
+    transition:
+        opacity 200ms var(--ease-out),
+        transform 270ms var(--ease-out);
+}
+.plates[data-emblem='true'] .layers,
+.plates[data-emblem='false'] .emblem {
+    opacity: 0;
+    transform: scale(0.93);
+    pointer-events: none;
+}
+.plates .legend {
+    position: relative;
+    gap: 4px;
+}
+.plates .legend button {
+    padding-inline: 12px;
+    min-height: 42px;
+}
+.plates .legend .preview-note {
+    position: absolute;
+    top: 100%;
+    width: 100%;
+    text-align: center;
+    border: none;
+    font: 11px var(--mono);
+    letter-spacing: 0.12em;
+    color: var(--muted);
+}
+.landing .feature-nav {
+    border-color: #374656;
+}
+.feature-nav button {
+    font-size: clamp(15px, 1.24vw, 23px);
+}
+.landing #workflow {
+    padding-inline: 0;
+}
+.landing #workflow h2 {
+    font-size: clamp(23px, 2vw, 36px);
+}
+.landing #workflow p {
+    line-height: 1.65;
+    max-width: 57ch;
+}
+.auth {
+    position: relative;
+    isolation: isolate;
+}
+.auth::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: url(/mark.svg) no-repeat 108% 50% / min(77vw, 940px) auto;
+    opacity: 0.09;
+}
+.auth-form {
+    position: relative;
+    background: #0c121eef;
+    padding: clamp(20px, 3vw, 42px);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--red);
+    box-shadow: 0 32px 82px #0006;
+}
+.auth-form h1 {
+    letter-spacing: -0.04em;
+}
+.auth .auth-error {
+    min-height: 3em;
+}
+.rail a[aria-current] {
+    background: linear-gradient(98deg, #42202e, #211826);
+    box-shadow: inset 3px 0 var(--red);
+    color: #ff98a1;
+}
+.rail a[aria-current] svg {
+    color: #ff6170;
+}
+.shell .panel,
+.metrics {
+    border-radius: 5px;
+}
+.shell .panel-head h2 {
+    letter-spacing: -0.02em;
+}
+.stage .title h1 {
+    display: flex;
+    align-items: center;
+    gap: 0.38em;
+}
+.stage .title h1::before {
+    content: '';
+    flex: none;
+    width: 0.25em;
+    height: 0.83em;
+    transform: skew(-14deg);
+    background: linear-gradient(var(--red) 68%, transparent 68% 76%, var(--cyan) 76%);
+}
+.top {
+    background: linear-gradient(98deg, #0e1521, #0b101a);
+}
+.top .avatar {
+    border-radius: 50%;
+}
+.metrics button {
+    position: relative;
+}
+.metrics button::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 2px;
+    background: var(--cyan);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 160ms var(--ease-out);
+}
+.metrics button:focus-visible::after {
+    transform: scaleX(1);
+}
+.panel-head a svg,
+.brand img,
+.rail a svg {
+    transition: transform 160ms var(--ease-out);
+}
+.shell .tabs [aria-pressed='true'] {
+    background: #ff495a10;
+}
+:root[data-theme='contrast'] :is(.shell .panel, .auth-form, .top, .landing) {
+    background: var(--ground);
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    html:not([data-motion='yes']) .brand:hover img {
+        transform: scale(1.07) rotate(-5deg);
+    }
+    html:not([data-motion='yes']) .rail a:hover svg {
+        transform: translateX(2px);
+    }
+    html:not([data-motion='yes']) .panel-head a:hover svg {
+        transform: translate(2px, -2px);
+    }
+    .metrics button:hover::after {
+        transform: scaleX(1);
+    }
+}
+@keyframes lock-in {
+    from {
+        opacity: 0;
+        transform: translate(var(--dx), var(--dy));
+    }
+}
+@keyframes align-dial {
+    from {
+        opacity: 0;
+        transform: rotate(-48deg);
+    }
+}
+.steps ol {
+    counter-reset: step;
+    list-style: none;
+    padding: 0;
+    margin-top: 14px;
+}
+.steps li {
+    counter-increment: step;
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    color: var(--muted);
+    font-size: 1rem;
+    padding: 8px 0;
+}
+.steps li::before {
+    content: counter(step, decimal-leading-zero);
+    color: var(--cyan);
+    font: 600 0.8125rem var(--mono);
+}
+@keyframes scan-dial {
+    0% {
+        transform: translateY(0);
+        opacity: 0;
+    }
+    36% {
+        opacity: 0.62;
+    }
+    100% {
+        transform: translateY(472px);
+        opacity: 0;
+    }
+}
+@media (prefers-reduced-motion: no-preference) {
+    :root:not([data-motion='yes']) .landing[data-intro='true'] .sweep {
+        animation: scan-dial 850ms var(--ease-out) both;
+    }
+    :root[data-input='pointer'] #feature-detail > div[aria-hidden='false'] {
+        animation: lift 180ms var(--ease-out);
+    }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    :root:not([data-motion='yes'], [data-input='keyboard']) .sight {
+        transform: var(--aim, translate(0, 0));
+        transition: transform 240ms var(--ease-out);
+    }
+}
+@keyframes lift {
+    from {
+        opacity: 0;
+        transform: translateY(7px);
+    }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .landing[data-intro='true'] .blade {
+        --dx: -14px;
+        --dy: -22px;
+        animation: lock-in 590ms var(--ease-out) backwards;
+    }
+    .landing[data-intro='true'] .fin {
+        --dx: -12px;
+        --dy: 20px;
+        animation: lock-in 450ms 120ms var(--ease-out) backwards;
+    }
+    .landing[data-intro='true'] .dial {
+        animation: align-dial 850ms var(--ease-out) backwards;
+    }
+    :root:not([data-input='keyboard']) .auth-form {
+        animation: show-form 180ms var(--ease-out) backwards;
+    }
+}
+@keyframes show-form {
+    from {
+        opacity: 0.65;
+    }
+}
+:root[data-input='keyboard'] :is(.emblem, .layers, .brand img),
+:root[data-input='keyboard'] .metrics button::after {
+    transition: none;
+}
+@media (max-width: 1024px) {
+    .plates .legend button {
+        padding-inline: 6px;
+    }
+    .hero p {
+        font-size: 16px;
+    }
+}
+@media (max-width: 860px) {
+    .hero {
+        padding-block: 40px 32px;
+    }
+    .hero p {
+        margin: 18px 0 24px;
+    }
+    .plates {
+        width: min(100%, 520px);
+        margin: 24px auto 0;
+    }
+}
+@media (max-width: 560px) {
+    .game-label {
+        font-size: 10px;
+        letter-spacing: 0.07em;
+    }
+    .landing header .primary {
+        font-size: clamp(12px, 3.6vw, 15px);
+    }
+    .hero p {
+        font-size: 15px;
+    }
+    .landing .plates .legend button {
+        padding-inline: 4px;
+        font-size: clamp(11px, 3.2vw, 14px);
+    }
+    .landing .plates .legend .preview-note {
+        padding: 0;
+    }
+    .landing .hero {
+        padding-bottom: 32px;
+    }
+    .landing .feature-nav button {
+        font-size: clamp(12px, 3.45vw, 15px);
+    }
+    .auth-form {
+        padding-inline: 16px;
+    }
+}

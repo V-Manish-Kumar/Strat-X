@@ -1,0 +1,118 @@
+[build-system]
+requires = ["setuptools>=75,<81", "wheel>=0.45,<1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "strat-x"
+version = "0.1.0"
+description = "Evidence-grounded VALORANT scouting and intelligence foundation for STRAT-X"
+readme = "README.md"
+requires-python = ">=3.12,<3.15"
+dependencies = [
+    "pydantic>=2.12,<3",
+    "pydantic-settings>=2.12,<3",
+    "python-dotenv>=1.0,<2",
+    "httpx>=0.28,<1",
+    "numpy>=2.1,<3",
+    "pandas>=2.2,<4",
+    "scipy>=1.14,<2",
+    "scikit-learn>=1.6,<2",
+    "joblib>=1.4,<2",
+    "xgboost>=3.0,<4",
+    "lightgbm>=4.5,<5",
+    "catboost>=1.2,<2",
+    "optuna>=4.0,<6",
+    "shap>=0.46,<1",
+    "fastapi>=0.115,<1",
+    "uvicorn>=0.34,<1",
+    "argon2-cffi>=23.1,<26",
+    "pyjwt>=2.10,<3",
+    "duckdb>=1.2,<2",
+    "pyarrow>=19,<22",
+    "sqlalchemy>=2.0,<3",
+    "alembic>=1.14,<2",
+    "psycopg[binary]>=3.2,<4",
+    "pgvector>=0.4,<0.6",
+    "fastembed>=0.9,<0.12",
+    "langgraph>=1.0,<2.0",
+    "matplotlib>=3.9,<4",
+    "zstandard>=0.23,<1; python_version < '3.14'",
+]
+
+[project.optional-dependencies]
+dev = [
+    "mypy>=1.15,<2",
+    "pytest>=8.3,<9",
+    "ruff>=0.11,<1",
+]
+
+[project.scripts]
+stratx = "stratx.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "backend/src"}
+
+[tool.setuptools.packages.find]
+where = ["backend/src"]
+include = ["stratx*"]
+
+[tool.pytest.ini_options]
+testpaths = ["backend/tests"]
+addopts = "-ra"
+markers = [
+    "unit: fast offline unit tests with no external services",
+    "integration: multi-component integration tests on disposable stores",
+    "security: security, auth, RBAC, SSRF, prompt injection, and isolation tests",
+    "contract: API OpenAPI schema and request/response contract tests",
+    "statistical: deterministic tactical, utility, and operator math verification",
+    "ml: model calibration, OOD abstention, and temporal leakage regression tests",
+    "rag: offline retrieval relevance, provenance, and grounding tests",
+    "agents: agent orchestration, budget, loop-guard, and cancellation tests",
+    "database: ORM, migration, transaction, and backup/recovery tests",
+    "pipeline: GRID/STL ingestion, checksum, idempotency, and quarantine tests",
+    "resilience: graceful degradation and worker lease recovery tests",
+    "performance: reproducible latency and caching regression checks",
+    "live: opt-in tests that contact the authenticated GRID APIs",
+    "stl_live: opt-in integration tests against a local Cloud9 STL starter dataset clone",
+    "postgres_live: opt-in integration tests against a running local PostgreSQL instance",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["backend/src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.mypy]
+python_version = "3.12"
+files = ["backend/src/stratx"]
+mypy_path = "backend/src"
+strict = true
+warn_unused_configs = true
+pretty = true
+
+[[tool.mypy.overrides]]
+module = [
+    "pyarrow",
+    "pyarrow.*",
+    "psycopg",
+    "psycopg.*",
+    "pandas",
+    "pandas.*",
+    "scipy",
+    "scipy.*",
+    "xgboost",
+    "xgboost.*",
+    "catboost",
+    "optuna",
+    "optuna.*",
+    "fastembed",
+    "fastembed.*",
+]
+ignore_missing_imports = true

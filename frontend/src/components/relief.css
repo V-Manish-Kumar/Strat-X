@@ -1,0 +1,284 @@
+.relief {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    flex: 1;
+    isolation: isolate;
+    font-variant-numeric: tabular-nums;
+}
+.relief-plane {
+    display: grid;
+    place-items: center;
+    position: relative;
+    margin-inline: 0;
+}
+.relief-plane canvas {
+    width: 100%;
+    height: auto;
+    max-width: 590px;
+    cursor: crosshair;
+}
+.relief .turn.icon {
+    position: absolute;
+    top: 0;
+    right: 2%;
+    width: 36px;
+    height: 36px;
+    min-height: 36px;
+    border: 1px solid transparent;
+    background: transparent;
+    border-radius: 50%;
+    color: var(--muted);
+}
+.relief .turn svg {
+    width: 17px;
+    height: 17px;
+}
+.relief-tip {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    font: 500 0.8rem/1.25 var(--mono);
+    color: white;
+    white-space: nowrap;
+    pointer-events: none;
+    top: 3px;
+    padding: 7px 10px;
+    border-radius: 5px;
+    background: #10151ff2;
+    border: 1px solid var(--field-border);
+}
+.relief-tip b {
+    color: #3dffbf;
+}
+.relief-summary {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-block: clamp(12px, 4cqi, 20px) 20px;
+}
+.relief-summary > div {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 4px;
+}
+.relief-summary span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #dbe0e6;
+    font-size: clamp(0.77rem, 4.1cqi, 0.92rem);
+}
+.relief-summary svg {
+    width: 13px;
+    height: 13px;
+    color: #42ffb5;
+    stroke-width: 2.4;
+}
+.relief-summary > div:first-child svg {
+    fill: currentColor;
+    width: 11px;
+}
+.relief-summary > div + div svg {
+    color: #ffd05b;
+}
+.relief-summary strong {
+    font: 600 clamp(1.45rem, 9.45cqi, 2.35rem) / 1.12 var(--display);
+    letter-spacing: -0.045em;
+    color: white;
+    overflow-wrap: anywhere;
+}
+.relief-summary small {
+    font-size: clamp(0.72rem, 3.9cqi, 0.84rem);
+    color: var(--muted);
+}
+.relief-summary small b {
+    color: #47f8bd;
+    font-weight: 600;
+}
+.relief-ranks {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0 0 12px;
+    table-layout: auto;
+}
+.relief-ranks tr {
+    position: relative;
+    border-bottom: 1px solid #ffffff24;
+}
+.relief-ranks tr:last-child {
+    border: 0;
+}
+.relief .relief-ranks :is(td, th) {
+    min-width: 0;
+    max-width: none;
+    font: 500 clamp(0.78rem, 4.15cqi, 0.95rem) / 1.2 var(--mono);
+    padding: 0;
+    background: none;
+    border: 0;
+    color: var(--ink);
+    white-space: normal;
+    letter-spacing: normal;
+    text-transform: none;
+}
+.relief-ranks td {
+    text-align: right;
+    font-weight: 650;
+}
+.relief-ranks button {
+    min-height: 40px;
+    width: 100%;
+    padding: 6px 4px 6px 0;
+    font: inherit;
+    background: none;
+    color: inherit;
+    text-align: left;
+    justify-content: flex-start;
+    border: none;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    gap: clamp(6px, 3cqi, 16px);
+}
+.relief-ranks button:after {
+    content: '';
+    position: absolute;
+    inset: 0;
+}
+.relief-ranks button span {
+    color: var(--muted);
+    font-size: 0.76rem;
+}
+.relief .relief-ranks tr[data-active] :is(td, th) {
+    color: var(--cyan);
+    background: #12393955;
+}
+.relief-caption {
+    margin-top: auto;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    gap: 4px 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    padding-top: 8px;
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+.relief-caption button {
+    border: none;
+    min-height: 36px;
+    background: none;
+    color: var(--cyan);
+    padding: 4px 0;
+    font-size: inherit;
+}
+.relief-caption button svg {
+    width: 16px;
+    height: 16px;
+}
+.map-view .relief {
+    border: 1px solid var(--line);
+    background: #030506;
+    padding: 10px 16px;
+    border-radius: 0 0 10px 10px;
+}
+.map-view .relief-plane {
+    margin: 0;
+}
+.map-view.full .relief canvas {
+    max-width: min(840px, 82vh);
+}
+.map-view .relief-caption {
+    font-size: 0.88rem;
+    padding-top: 6px;
+}
+.map-view .style-switch {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+}
+.map-view .style-switch button {
+    border-color: transparent;
+    color: var(--muted);
+    background: none;
+}
+.map-view .tools button[aria-pressed='true'] {
+    background: var(--high);
+    border-color: var(--cyan);
+    color: var(--cyan);
+}
+@media (hover: hover) {
+    .relief .turn.icon:hover {
+        background: var(--high);
+        color: var(--ink);
+    }
+    .relief-caption button:hover,
+    .map-view .style-switch button:hover {
+        color: var(--ink);
+    }
+}
+@media (prefers-reduced-motion: no-preference) {
+    :root:not([data-motion='yes'], [data-input='keyboard']) .relief .turn svg {
+        transition: transform 0.23s var(--ease-out);
+    }
+    .relief .turn:active svg {
+        transform: rotate(65deg);
+    }
+}
+:root[data-theme='contrast'] .relief-ranks tr {
+    border-color: var(--field-border);
+}
+@media (max-width: 600px) {
+    .relief-caption {
+        gap: 4px;
+    }
+    .map-view .relief {
+        padding-inline: 8px;
+    }
+    .map-view .style-switch {
+        order: 3;
+        width: 100%;
+    }
+    .map-view .style-switch button {
+        flex: auto;
+        padding-inline: 5px;
+    }
+    .relief-ranks button {
+        min-height: 44px;
+    }
+}
+.relief-scrub {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 14px;
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin: 0 0 6px;
+}
+.relief-scrub input[type='range'] {
+    min-width: 84px;
+    width: auto;
+    min-height: 34px;
+    flex: 1;
+    margin: 0;
+    accent-color: var(--cyan);
+}
+.relief .relief-ranks tr:nth-child(even) {
+    background: none;
+}
+.relief .relief-ranks button:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: -2px;
+}
+@media (pointer: coarse) {
+    .relief .turn.icon,
+    .spatial-card header a {
+        min-height: 44px;
+        min-width: 44px;
+    }
+}

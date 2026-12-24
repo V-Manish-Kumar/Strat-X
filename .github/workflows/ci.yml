@@ -1,0 +1,76 @@
+name: STRAT-X CI Quality Gates
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  backend-quality:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.13"]
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Verify no restricted datasets or .env tracked in Git
+        run: |
+          if git ls-files | grep -E '(^|/)(\.env|data/restricted/|models/restricted/)'; then
+            echo "Restricted datasets or .env files must never be committed."
+            exit 1
+          fi
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - name: Install package and development tools
+        run: python -m pip install -e ".[dev]"
+      - name: Lint (Ruff)
+        run: ruff check backend/src backend/tests
+      - name: Check formatting (Ruff)
+        run: ruff format --check backend/src backend/tests
+      - name: Type check (Mypy strict)
+        run: mypy
+      - name: Run offline unit & security suite (no paid AI calls)
+        env:
+          STRATX_DATABASE_URL: ""
+          STRATX_AUTH_DEMO_MODE: "false"
+        run: pytest -m "not live and not stl_live and not postgres_live"
+
+  frontend-quality:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install frontend dependencies cleanly
+        run: npm ci
+      - name: Verify OpenAPI TypeScript contract
+        run: npm run contracts
+      - name: TypeScript typecheck
+        run: npm run typecheck
+      - name: ESLint
+        run: npm run lint
+      - name: Prettier format check
+        run: npm run format:check
+      - name: Unit tests
+        run: npm test
+      - name: Production Vite build
+        run: npm run build
+      - name: Dependency vulnerability audit (high/critical gate)
+        run: npm audit --audit-level=high
+      - name: Fixture end-to-end verification
+        run: npm run test:e2e

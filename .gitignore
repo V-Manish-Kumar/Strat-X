@@ -1,0 +1,81 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.local
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+pip-wheel-metadata/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE-local configuration (already tracked files remain tracked)
+.idea/
+.vscode/
+.fleet/
+
+# Impeccable developer consent and local detector cache
+/.impeccable/config.local.json
+/.impeccable/hook.cache.json
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Testing & caches
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Data files (keep directory structure)
+stl-hackathon-2026-grid-starter/
+*.zst
+*.jsonl
+*.parquet
+*.sqlite
+*.sqlite3
+*.duckdb
+data/raw/*
+data/cache/*
+data/interim/*
+data/processed/*
+data/external/*
+data/restricted/
+!data/raw/.gitkeep
+!data/interim/.gitkeep
+!data/processed/.gitkeep
+!data/external/.gitkeep
+
+# Generated models, logs, temporary files, and frontend dependencies
+artifacts/restricted/
+models/restricted/
+models/registry/
+models/*.joblib
+models/*.pkl
+models/*.onnx
+logs/
+*.log
+*.tmp
+*.temp
+node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Local GRID ID bindings, licensed media and private coverage reports
+/frontend/src/media/*.local.json
+/frontend/public/entity-media/
+/Team_Logos/
+/team_logos/
+coverage.xml

@@ -1,0 +1,50 @@
+.crest.entity{isolation:isolate;position:relative;display:inline-grid;place-items:center;overflow:hidden;vertical-align:middle;aspect-ratio:1;background:var(--low);border:1px solid var(--line);border-radius:5px;flex:none;container-type:inline-size;color:var(--muted)}
+.crest.entity[data-kind=team]{clip-path:polygon(0 0,100% 0,100% 80%,80% 100%,0 100%);background:var(--high);border:none;border-left:2px solid var(--cyan);border-radius:2px}
+.crest.entity[data-kind=player]{border-top:2px solid var(--field-border);background:linear-gradient(150deg,var(--high),var(--low))}
+.crest.entity:is([data-kind=map],[data-kind=weapon]){width:48px;aspect-ratio:1.65;height:auto;color:var(--cyan)}
+.crest.entity:has(img[data-state=loaded]){border:1px solid var(--line);border-bottom:2px solid var(--club-tone,var(--cyan));border-radius:4px;clip-path:none}
+.crest.entity .entity-fallback{display:grid;place-items:center;position:absolute;inset:0;font:700 clamp(10px,34cqi,38px)/1 var(--display);font-style:italic;text-transform:uppercase;letter-spacing:-.045em;color:var(--ink)}
+.crest.entity .entity-fallback svg{color:var(--muted);width:58%;height:58%;max-height:28px;max-width:32px}
+.crest.entity img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:7%;background:#10141e;opacity:0}
+.crest.entity[data-kind=player] img,.crest.entity[data-kind=map] img,.crest.entity[data-kind=agent] img{object-fit:cover;object-position:50% 22%;padding:0}
+.crest.entity img[data-state=loaded]{opacity:1}
+.crest.entity:has(img[data-state=loaded]) .entity-fallback{visibility:hidden}
+.entity-name{display:inline-flex;align-items:center;vertical-align:middle;min-width:0;max-width:100%;gap:9px;line-height:1.35}
+.entity-name>span:last-child{min-width:0;overflow-wrap:anywhere}
+.entity-name .crest.entity{width:30px;height:30px}
+.entity-name .crest.entity:is([data-kind=map],[data-kind=weapon]){width:42px;height:27px}
+.shell .match-line .match-club .entity-fallback{margin:0}
+.shell .team-select .crest.entity,.choices .item .crest.entity,.shell .pick .crest.entity{flex:none}
+.shell .directory-grid tbody td .entity-name .crest{width:26px;height:26px}
+.shell .directory-grid .identity>.entity[data-kind=player]{aspect-ratio:1.2;height:auto;width:100%;max-height:145px;border-left:0}
+.shell[data-page=players] .directory-grid .identity:not(:has(.entity)){min-height:0;display:block;overflow-wrap:anywhere}
+.shell .directory-grid .identity:has(.entity[data-kind=player]){width:100%}
+.shell .lineup a .entity[data-kind=player]{width:80px;height:84px}
+.shell .directory-grid .identity img{object-position:50% 18%}
+.shell .specialist-strip>.crest.entity{width:44px;height:44px}
+.shell .specialist-strip>.crest.entity[data-kind=weapon]{width:78px}
+.shell .map-option .entity{grid-row:1;width:62px;height:52px}
+.shell .team-chip .entity,.shell .report-preview>.entity{width:38px;height:38px}
+.entity-settings p,.entity-settings small{display:block;max-width:85ch}
+.entity-settings label{display:flex;align-items:center;gap:10px;cursor:pointer}
+.credit-line{display:flex;align-items:baseline;gap:6px 16px;padding-block:9px;justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.entity-settings summary{margin-top:14px}
+.usage-select label .entity,.filters label .entity{height:22px;width:26px;margin-right:6px;vertical-align:middle}
+.entity-ref{display:inline-flex;align-items:center;gap:8px}
+.entity-ref .crest{width:24px;height:24px}
+@media(max-width:600px){
+ .shell .directory-grid .identity>.entity[data-kind=player]{height:64px;width:62px}
+}
+@media(prefers-reduced-motion:no-preference){
+ :root:not([data-motion=yes],[data-input=keyboard]) .crest.entity img{transition:opacity .14s ease-out}
+}
+@media(forced-colors:active){.crest.entity{border:1px solid ButtonText;clip-path:none}}
+.map-choices .crest.entity{display:none}
+.map-choices .crest.entity:has(img[data-state=loaded]){display:inline-grid;width:26px;height:20px}
+.shell .report-preview>.crest.entity{flex:none}
+.shell .form-strip .entity-name{display:inline-flex}
+.shell .form-strip .entity-fallback{display:grid;font-size:10px}
+.shell .report-shelf .scroll .crest{vertical-align:middle;margin-right:8px;width:28px;height:28px}
+.shell .tabs .entity{width:34px;height:24px}
+.shell .profile-line .crest.entity{width:58px;height:58px}
+.shell .choices .item .entity-fallback{flex:none}

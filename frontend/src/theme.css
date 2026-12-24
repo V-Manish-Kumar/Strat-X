@@ -1,0 +1,378 @@
+/* Each theme applies to the entire document, including native controls
+   and modal dialogs rendered outside the workspace. */
+:root[data-theme-change] :is(button, a, input, select, textarea, tr, .report-preview) {
+    transition-property: transform, opacity !important;
+}
+:root[data-theme='light'] {
+    color-scheme: light;
+    --ground: #edf2f7;
+    --panel: #ffffff;
+    --high: #e4ebf2;
+    --line: #c8d3de;
+    --field-border: #73859a;
+    --ink: #122035;
+    --muted: #43536a;
+    --cyan: #006474;
+    --red: #b51e3c;
+    --accent: #c42943;
+    --headline-red: #c61e3c;
+    --plot-a: #006b80;
+    --plot-b: #b81945;
+    --plot-bg: #f6f9fc;
+    --plot-grid: #bfcedc;
+    --plot-band: #055f8612;
+    --map-grid: #c3d4e1;
+    --heat-low: #5a8bb0;
+    --heat-mid: #157d9b;
+    --heat-high: #007d77;
+    --heat-hot: #be5a10;
+    --positive: #006341;
+    --amber: #854700;
+    scrollbar-color: var(--field-border) var(--ground);
+}
+:root[data-theme='light'] ::selection {
+    background: #b9eaf2;
+    color: #112237;
+}
+:root[data-theme='light'] :focus-visible {
+    outline-color: var(--cyan);
+}
+:root[data-theme='light'] :is(input, select, textarea) {
+    background-color: var(--panel);
+    color: var(--ink);
+}
+:root[data-theme='light'] :is(input, textarea)::placeholder {
+    color: #526479;
+    opacity: 1;
+}
+:root[data-theme='light'] :is(.shell, dialog) {
+    --dim: var(--muted);
+}
+:root[data-theme='light'] .top {
+    background: var(--panel);
+}
+:root[data-theme='light'] kbd {
+    border-color: var(--line);
+}
+:root[data-theme='light'] .rail section a,
+:root[data-theme='light'] .rail .fold {
+    color: #35465b;
+}
+:root[data-theme='light'] .rail section a[aria-current] {
+    color: #941632;
+}
+:root[data-theme='light'] .rail-plate {
+    background: linear-gradient(100deg, #fee0e5, #fff4f6);
+}
+:root[data-theme='light'] :is(.avatar, .identity b, .shell .identity:nth-child(even) b) {
+    background: var(--soft);
+    border-color: var(--field-border);
+    color: var(--cyan);
+}
+:root[data-theme='light'] .shell .primary,
+:root[data-theme='light'] .primary,
+:root[data-theme='light'] .landing .primary {
+    color: white;
+    background: var(--accent);
+    border-color: transparent;
+}
+:root[data-theme='light'] .status.good,
+:root[data-theme='light'] :is(.win, .win small) {
+    color: var(--positive);
+}
+:root[data-theme='light'] .status.amber,
+:root[data-theme='light'] .match-club span svg {
+    color: var(--amber);
+}
+:root[data-theme='light'] .event-2 {
+    fill: var(--amber);
+}
+:root[data-theme='light']
+    :is(.status.bad, .auth-error, .timeline li[data-failure], .result-strip a:not(.win)) {
+    color: var(--red);
+}
+:root[data-theme='light'] .markdown p {
+    color: var(--ink);
+}
+:root[data-theme='light'] .timeline li {
+    border-left-color: var(--field-border);
+}
+:root[data-theme='light'] .timeline li::before {
+    background: var(--cyan);
+}
+:root[data-theme='light'] :is(.toast, .loading, .notice) {
+    color: var(--ink);
+    background: #e5f4f8;
+    border-color: #79aebd;
+}
+:root[data-theme='light'] .notice.warn {
+    background: #fff0eb;
+    color: #861c30;
+    border-color: #c24542;
+}
+:root[data-theme='light'] .loading i {
+    background: var(--line);
+}
+:root[data-theme='light'] .toast {
+    box-shadow: 0 8px 22px #1124421c;
+}
+:root[data-theme='light'] dialog {
+    box-shadow: 0 20px 64px #10223d38;
+}
+:root[data-theme='light'] dialog::backdrop {
+    background: #10223d66;
+}
+
+/* The X and team marks keep their original artwork. Team image mattes
+   come from the asset, independently of the page background. */
+:root[data-theme='light'] .brand img {
+    background: #101825;
+    padding: 4px;
+    border-radius: 5px;
+}
+:root[data-theme='light'] .crest.entity {
+    --insignia: var(--cyan);
+}
+:root[data-theme='light'] .crest.entity:has(img[data-state='loaded']) {
+    border-color: var(--field-border);
+    border-bottom-color: var(--club-tone, var(--cyan));
+}
+:root[data-theme='light'] .shell[data-page='players'] .directory-grid tr {
+    background: linear-gradient(128deg, #e9f2f8, transparent 58%), var(--panel);
+}
+
+/* Keep the existing Command Center illustration on its calibrated dark plate. */
+:root[data-theme='light'] .command-art {
+    --ink: #f5f9ff;
+    --muted: #dae3ef;
+    --cyan: #70e6f4;
+    --red: #ff7183;
+    color: var(--ink);
+}
+:root[data-theme='light'] .command-art .primary:focus-visible {
+    outline-color: white;
+}
+:root[data-theme='light'] .landing :is(a:not(.primary), button) {
+    color: var(--ink);
+}
+:root[data-theme='light'] .landing .hero p {
+    color: var(--muted);
+}
+:root[data-theme='light'] .landing button[aria-pressed='true'] {
+    color: var(--cyan);
+}
+:root[data-theme='light'] .landing .legend {
+    background: var(--ground);
+}
+:root[data-theme='light'] .landing .plates .plane text {
+    fill: #283d56;
+}
+:root[data-theme='light'] .landing .plates .plane[data-active='true'] text {
+    fill: var(--cyan);
+}
+:root[data-theme='light'] .landing .plane path[stroke='#e8f1f6'],
+:root[data-theme='light'] .landing .guides {
+    stroke: #516d89;
+}
+:root[data-theme='light'] .auth > .brand {
+    filter: none;
+}
+:root[data-theme='light'] .auth::before {
+    mask-image: linear-gradient(90deg, transparent, black 42%);
+}
+@media (max-width: 860px) {
+    :root[data-theme='light'] .auth::before {
+        mask-image:
+            linear-gradient(90deg, transparent 14%, black 68%),
+            linear-gradient(0deg, transparent 3%, black 60%);
+    }
+    :root[data-theme='light'] .auth > .brand {
+        background: var(--ground);
+        padding: 4px 8px 4px 0;
+        border-radius: 4px;
+    }
+}
+/* Dim the unused geometry without fading the labels on the layer selector. */
+.plates[data-filtered='true'] .plane[data-active='false'] {
+    opacity: 1;
+}
+.plates[data-filtered='true'] .plane[data-active='false'] > :not(text) {
+    opacity: 0.2;
+}
+.plates[data-filtered='true'] .plane[data-active='false'] text {
+    fill: var(--muted);
+}
+:root[data-theme='light'] .landing .legend button img {
+    border-radius: 3px;
+    background: #101825;
+    box-shadow: 0 0 0 3px #101825;
+}
+:root[data-theme='light'] .plates .cover-pilot {
+    mask-image:
+        linear-gradient(0deg, transparent 4%, black 22% 90%, transparent 100%),
+        linear-gradient(90deg, transparent 13%, black 33% 90%, transparent 100%);
+}
+@media (max-width: 860px) {
+    :root[data-theme='light'] .plates .cover-pilot {
+        inset-inline: -6%;
+        mask-image:
+            linear-gradient(0deg, transparent 10%, black 20% 91%, transparent 100%),
+            linear-gradient(90deg, transparent, black 12% 88%, transparent 100%);
+    }
+}
+
+/* Analytical surfaces and labels also switch in expanded charts. */
+:root[data-theme='light']
+    :is(.plot:not(.coverage), .spatial-card, .map-view .relief, .scatter, .coverage-layout .coverage-panel) {
+    background: var(--panel);
+    border-color: var(--line);
+    box-shadow: 0 5px 16px #142a4309;
+}
+:root[data-theme='light'] :is(.spatial-card header h2, .relief-summary span, .relief-summary strong) {
+    color: var(--ink);
+}
+:root[data-theme='light'] :is(.relief-summary svg, .relief-summary small b) {
+    color: var(--positive);
+}
+:root[data-theme='light'] .relief-summary > div + div svg {
+    color: var(--amber);
+}
+:root[data-theme='light'] .relief-ranks tr {
+    border-color: var(--line);
+}
+:root[data-theme='light'] .relief .relief-ranks tr[data-active] :is(td, th) {
+    background: var(--soft);
+}
+:root[data-theme='light'] .map-choices tr:has([aria-pressed='true']) {
+    background: var(--soft);
+    box-shadow: inset 0 0 0 1px var(--cyan);
+}
+:root[data-theme='light'] .map-choices th {
+    background: transparent;
+}
+:root[data-theme='light'] .map-view > svg[role='img'] {
+    background: var(--plot-bg);
+}
+:root[data-theme='light'] .map-view .row.tools {
+    box-shadow: 0 4px 12px #1220350d;
+}
+:root[data-theme='light'] .trace-tip {
+    box-shadow: 0 6px 20px #0e1a321f;
+}
+:root[data-theme='light'] .relief-tip {
+    color: var(--ink);
+    background: var(--panel);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    :root[data-theme='light'] :is(button:enabled, .btn, .rail a, .fold, .item, tbody tr):hover {
+        background-color: #d9e9f1;
+        color: var(--ink);
+        border-color: var(--field-border);
+    }
+    :root[data-theme='light'] :is(.landing .primary, .primary, button.primary:enabled):hover {
+        color: white;
+        background: #a51534;
+        border-color: transparent;
+    }
+    :root[data-theme='light'] .plates .legend button:enabled:hover,
+    :root[data-theme='light'] .feature-nav button:enabled:hover {
+        color: var(--cyan);
+        background: var(--high);
+    }
+}
+
+/* A single direct switch on public screens and in the workspace. */
+button.icon.theme-toggle {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    min-height: 40px;
+    padding: 0;
+    color: var(--ink);
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 50%;
+}
+.theme-toggle svg {
+    width: 18px;
+    height: 18px;
+    stroke-width: 1.9;
+}
+.auth > .theme-toggle {
+    position: absolute;
+    right: 6%;
+    top: 5svh;
+    z-index: 2;
+}
+@media (hover: hover) {
+    button.icon.theme-toggle:hover {
+        background: var(--high);
+        border-color: var(--field-border);
+        color: var(--cyan);
+    }
+}
+@media (prefers-reduced-motion: no-preference) {
+    :root:not([data-motion='yes'], [data-input='keyboard']) .theme-toggle svg {
+        animation: sx-mode-in 180ms var(--ease-out);
+    }
+}
+@keyframes sx-mode-in {
+    from {
+        transform: rotate(-28deg) scale(0.8);
+    }
+}
+@media (max-width: 1024px) {
+    .landing header > .row {
+        gap: 12px;
+        flex-wrap: nowrap;
+    }
+}
+@media (max-width: 540px) {
+    .shell .top .search {
+        width: 44px;
+        justify-content: center;
+    }
+    .shell .top .search span {
+        display: none;
+    }
+    .landing header > .row {
+        gap: 7px;
+    }
+    .landing header {
+        gap: 5px;
+    }
+}
+@media (max-width: 410px) {
+    .landing header .primary {
+        gap: 3px;
+        padding-inline: 5px;
+    }
+    .landing header .brand {
+        gap: 5px;
+    }
+    .landing header .brand img {
+        width: 29px;
+    }
+    .landing header .brand svg {
+        width: clamp(70px, 21vw, 88px);
+    }
+    .landing header > .row {
+        gap: 5px;
+    }
+    .shell .top {
+        gap: 5px;
+        padding-inline: 10px;
+    }
+}
+@media (forced-colors: active) {
+    .theme-toggle,
+    .brand img {
+        border: 1px solid ButtonText;
+    }
+    .brand svg g {
+        fill: LinkText;
+    }
+}
