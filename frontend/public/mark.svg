@@ -1,4 +1,1 @@
-<svg viewBox="0 0 65 60" xmlns="http://www.w3.org/2000/svg">
-  <path fill="#00d9fb" d="M0 60 15 35 30 60Z"/>
-  <path fill="#ff4655" d="M0 0H29L32 5 36 0H65L46 28 65 60H36Z"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 65 60"><path fill="#00d9fb" d="M0 60 15 35 30 60Z"/><path fill="#ff4655" d="M0 0H29L32 5 36 0H65L46 28 65 60H36Z"/></svg>
