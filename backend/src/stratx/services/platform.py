@@ -25,6 +25,7 @@ from stratx.ml.corpus_service import CorpusMLService
 from stratx.providers.vlr import VLRApiClient, VLRDataProvider
 from stratx.repositories.discovery import DiscoveryRepository
 from stratx.services.ai_keys import SessionAIKeyStore
+from stratx.storage.analytical.object_storage import R2StorageAdapter
 
 
 class BackendContainer:
@@ -54,6 +55,7 @@ class BackendContainer:
                 cache_enabled=settings.vlr_api_cache_enabled,
             )
         )
+        self.object_storage = R2StorageAdapter(settings)
 
         self._ml_service: CorpusMLService | None = None
         self._metrics_lock = threading.Lock()
@@ -148,6 +150,7 @@ class BackendContainer:
                 "scope": "GRID_STL_OFFICIAL" if has_corpus else "UNAVAILABLE_LOCAL_FIXTURES_ONLY",
                 "dataset_version": dataset_ver,
             },
+            "object_storage": self.object_storage.health_status().as_dict(),
             "approved_ml_models": meta["approved_ml_models"],
             "knowledge_documents": meta["knowledge_documents"],
             "optional_llm_configured": meta["optional_llm_configured"],
