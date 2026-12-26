@@ -228,6 +228,70 @@ class Settings(BaseSettings):
         validation_alias=AliasChoices("STRATX_VLR_ASSETS_ENABLED", "VLR_ASSETS_ENABLED"),
     )
 
+    # Analytical object storage (Cloudflare R2 S3-compatible, disabled by default)
+    r2_enabled: bool = Field(
+        default=False,
+        validation_alias=AliasChoices("STRATX_R2_ENABLED", "R2_ENABLED"),
+    )
+    r2_endpoint_url: str | None = Field(
+        default=None,
+        validation_alias=AliasChoices("STRATX_R2_ENDPOINT_URL", "R2_ENDPOINT_URL"),
+    )
+    r2_bucket: str | None = Field(
+        default=None,
+        validation_alias=AliasChoices("STRATX_R2_BUCKET", "R2_BUCKET"),
+    )
+    r2_access_key_id: SecretStr | None = Field(
+        default=None,
+        validation_alias=AliasChoices("STRATX_R2_ACCESS_KEY_ID", "R2_ACCESS_KEY_ID"),
+    )
+    r2_secret_access_key: SecretStr | None = Field(
+        default=None,
+        validation_alias=AliasChoices("STRATX_R2_SECRET_ACCESS_KEY", "R2_SECRET_ACCESS_KEY"),
+    )
+    r2_region: str = Field(
+        default="auto",
+        validation_alias=AliasChoices("STRATX_R2_REGION", "R2_REGION"),
+    )
+    r2_prefix: str = Field(
+        default="analytical",
+        validation_alias=AliasChoices("STRATX_R2_PREFIX", "R2_PREFIX"),
+    )
+    r2_timeout_seconds: float = Field(
+        default=15.0,
+        gt=0,
+        le=120,
+        validation_alias=AliasChoices("STRATX_R2_TIMEOUT_SECONDS", "R2_TIMEOUT_SECONDS"),
+    )
+    analytical_cache_dir: str = Field(
+        default="data/cache/analytical",
+        validation_alias=AliasChoices("STRATX_ANALYTICAL_CACHE_DIR", "ANALYTICAL_CACHE_DIR"),
+    )
+    analytical_cache_max_bytes: int = Field(
+        default=512 * 1024 * 1024,
+        ge=1024 * 1024,
+        le=50 * 1024 * 1024 * 1024,
+        validation_alias=AliasChoices(
+            "STRATX_ANALYTICAL_CACHE_MAX_BYTES", "ANALYTICAL_CACHE_MAX_BYTES"
+        ),
+    )
+    analytical_query_max_concurrency: int = Field(
+        default=2,
+        ge=1,
+        le=32,
+        validation_alias=AliasChoices(
+            "STRATX_ANALYTICAL_QUERY_MAX_CONCURRENCY", "ANALYTICAL_QUERY_MAX_CONCURRENCY"
+        ),
+    )
+    analytical_query_timeout_seconds: float = Field(
+        default=30.0,
+        gt=0,
+        le=300,
+        validation_alias=AliasChoices(
+            "STRATX_ANALYTICAL_QUERY_TIMEOUT_SECONDS", "ANALYTICAL_QUERY_TIMEOUT_SECONDS"
+        ),
+    )
+
     api_host: str = "127.0.0.1"
     api_port: int = Field(default=8000, ge=1, le=65535)
     api_prefix: str = "/api/v1"
@@ -265,6 +329,12 @@ class Settings(BaseSettings):
     auth_refresh_token_days: int = Field(default=7, ge=1, le=90)
     auth_registration_enabled: bool = True
     auth_cookie_secure: bool = False
+    auth_cookie_samesite: Literal["lax", "strict", "none"] = Field(
+        default="lax",
+        validation_alias=AliasChoices(
+            "STRATX_AUTH_COOKIE_SAMESITE", "AUTH_COOKIE_SAMESITE"
+        ),
+    )
     auth_demo_mode: bool = False
     auth_require_user_llm_key: bool = Field(
         default=True,

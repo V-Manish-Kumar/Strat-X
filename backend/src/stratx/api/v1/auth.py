@@ -37,13 +37,14 @@ def _set_auth_cookies(
     access_token: str,
     refresh_token: str,
 ) -> str:
-    secure = container.settings.auth_cookie_secure
+    samesite = container.settings.auth_cookie_samesite.lower()
+    secure = container.settings.auth_cookie_secure or samesite == "none"
     csrf_tok = generate_csrf_token()
     response.set_cookie(
         key=ACCESS_COOKIE_NAME,
         value=access_token,
         httponly=True,
-        samesite="lax",
+        samesite=samesite,  # type: ignore[arg-type]
         secure=secure,
         max_age=container.settings.auth_access_token_minutes * 60,
         path="/",
@@ -52,7 +53,7 @@ def _set_auth_cookies(
         key=REFRESH_COOKIE_NAME,
         value=refresh_token,
         httponly=True,
-        samesite="lax",
+        samesite=samesite,  # type: ignore[arg-type]
         secure=secure,
         max_age=container.settings.auth_refresh_token_days * 86400,
         path="/api/v1/auth",
@@ -61,7 +62,7 @@ def _set_auth_cookies(
         key=CSRF_COOKIE_NAME,
         value=csrf_tok,
         httponly=False,
-        samesite="lax",
+        samesite=samesite,  # type: ignore[arg-type]
         secure=secure,
         max_age=container.settings.auth_refresh_token_days * 86400,
         path="/",
